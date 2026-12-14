@@ -179,6 +179,11 @@ public class MonitorSettingsMotionSource(
     public val sensitivity: MonitorMotionIntegerSetting? = null,
     public val joystick: MonitorSettingsJoystickSource? = null,
     public val controller: MonitorMotionChoiceSetting? = null,
+    /**
+     * The phone-IMU head-tracking switch: the host drives the gimbal from its own rotation
+     * vector. Present only where the app implements that (Android `PhoneHeadTracker`).
+     */
+    public val headTracking: MonitorMotionToggleSetting? = null,
     public val controllerStatus: String = "Not connected", public val controllerHelp: String = "",
 )
 /** The remote shutter row: the host's stored choice with its title and caption (A2-32). */
@@ -695,7 +700,7 @@ internal fun SettingsControls(source: MonitorSettingsControlsSource, feedback: (
         rotationTitle = rotation?.title ?: stringResource(R.string.controls_auto_rotate_feed), rotationHelp = rotation?.help.orEmpty(),
         feedback = feedback)
     val motion = source.motion ?: return
-    motion.sensitivity?.let { MonitorGimbalSettings(it) }
+    motion.sensitivity?.let { MonitorGimbalSettings(it, motion.headTracking) }
     motion.joystick?.let { joystick ->
         MonitorJoystickSettings(joystick.size, joystick.invertPan, joystick.invertTilt, joystick.deadZone,
             joystick.response, identifierPrefix = joystick.identifier)

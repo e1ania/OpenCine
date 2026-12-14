@@ -143,6 +143,12 @@ interface OperatorSetupModel : GamepadHost {
     fun updateRemoteShutterEnabled(value: Boolean) {}
     fun updateHapticsEnabled(value: Boolean)
     fun updateGimbalStickSensitivity(value: Int)
+    /**
+     * Phone-IMU head tracking (experimental, `HeadTrackNative`). Off unless the app implements a
+     * head-pose source; the switch captures shared forward when it is turned on.
+     */
+    val headTrackingEnabled: Boolean get() = false
+    fun updateHeadTrackingEnabled(value: Boolean) {}
     fun updateVirtualJoystickSize(value: MonitorJoystickSize)
     fun updateVirtualJoystickInvertPan(value: Boolean)
     fun updateVirtualJoystickInvertTilt(value: Boolean)
@@ -359,6 +365,10 @@ private fun operatorSetupConfiguration(
             motion = MonitorSettingsMotionSource(
                 sensitivity = if (!gimbal) null else MonitorMotionIntegerSetting(model.gimbalStickSensitivity, 1..5,
                     app.help.JOYSTICK_SENSITIVITY) { changed(it, model.gimbalStickSensitivity, model::updateGimbalStickSensitivity) },
+                // The phone's own IMU drives the gimbal; turning it on captures shared forward.
+                headTracking = if (!gimbal) null else MonitorMotionToggleSetting(model.headTrackingEnabled,
+                    stringResource(R.string.controls_head_tracking_help),
+                    onChange = { changed(it, model.headTrackingEnabled, model::updateHeadTrackingEnabled) }),
                 joystick = if (!gimbal) null else MonitorSettingsJoystickSource(
                     size = MonitorMotionChoiceSetting(MonitorJoystickSize.entries.map { it.label },
                         model.virtualJoystickSize.label, app.help.VIRTUAL_JOYSTICK_SIZE) { label ->

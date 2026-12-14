@@ -1,0 +1,199 @@
+name	en	zh
+controls_higher_sensitivity_catches_finer_edges_but	Higher sensitivity catches finer edges but can get noisy on detailed scenes.	灵敏度越高越容易抓到细小边缘，但画面细节复杂时噪点也会更多。
+controls_choose_the_edge_color_that_stays	Choose the edge color that stays readable over your typical scene.	选择在你常拍的场景上始终清晰的边缘颜色。
+controls_shows_the_picture_in_black_and	Shows the picture in black and white while peaking is on, so the edges stand out. The LUT stays selected.	开启峰值时以黑白显示画面，让边缘更突出。LUT 保持选中。
+controls_show_a_compact_color_key_over	Show a compact color key over live view while False Color is active.	伪色开启时在实时画面上叠加紧凑色标。
+controls_switch_between_native_0_255_encoded	Switch between native 0-255 encoded codes and a 0-100 monitoring IRE scale.	在原生 0-255 编码值与 0-100 IRE 监看刻度之间切换。
+controls_high_zebra_warns_when_bright_detail	High zebra warns when bright detail approaches clipping after the active log curve is compensated.	高光斑马纹在按当前 log 曲线补偿后，亮部细节接近死白时给出提示。
+controls_midtone_zebra_gives_a_curve_compensated	Midtone zebra gives a curve-compensated reference band for faces or key subject exposure.	中间调斑马纹提供经曲线补偿的参考带，用于人脸或主体的曝光控制。
+controls_encoded_code_percentage_source_calibration_unavailable	Encoded code percentage. Source calibration unavailable.	编码值百分比。源设备标定不可用。
+controls_stops_of_crush_clip_tolerance_before	Stops of crush/clip tolerance before a channel indicator glows. Shared with the histogram traffic lights.	通道指示亮起前的死黑/死白容差（以档计）。与直方图红绿灯共用。
+controls_af_s_focuses_once_af_c	AF-S focuses once. AF-C follows focus continuously; the other modes use the camera\'s supported tracking modes.	AF-S 单次对焦，AF-C 持续追焦；其余模式使用相机支持的追踪模式。
+controls_shift_toward_blue	Shift toward blue	向蓝色偏移
+controls_shift_toward_green	Shift toward green	向绿色偏移
+controls_shift_toward_magenta	Shift toward magenta	向品红偏移
+controls_shift_toward_amber	Shift toward amber	向琥珀色偏移
+controls_reset	Reset	复位
+controls_unlock_monitor_controls	Unlock monitor controls	解锁监看控件
+controls_lock_monitor_controls	Lock monitor controls	锁定监看控件
+controls_shooting_mode	SHOOTING MODE	拍摄模式
+controls_capture_mode	Capture mode	拍摄模式
+controls_stop_recording_to_change_mode	Stop recording to change mode.	停止录制后才能切换模式。
+controls_drag_to_set	drag to set	拖动设置
+controls_audio_controls_unavailable	Audio controls unavailable	音频控件不可用
+controls_gimbal	Gimbal	云台
+controls_motion_control	Motion Control	运镜控制
+controls_x_experimental	%1$s · Experimental	%1$s · 实验性
+controls_motion_control_caps	MOTION CONTROL	运镜控制
+controls_minimize	Minimize	最小化
+controls_loop	Loop	循环
+controls_repeat_back_and_forth_until_stop	Repeat back and forth until Stop.	往返重复，直到停止。
+controls_clear	Clear	清除
+controls_restart	Restart	重新开始
+controls_resume	Resume	继续
+controls_pause	Pause	暂停
+controls_stop	Stop	停止
+controls_reset_caps	RESET	复位
+controls_set	SET	设置
+controls_clear_x	Clear %1$s	清除 %1$s
+controls_a_b	A → B	A → B
+controls_b_c	B → C	B → C
+controls_resume_caps	RESUME	继续
+controls_pause_caps	PAUSE	暂停
+controls_stop_caps	STOP	停止
+controls_expand_motion_control	Expand Motion Control	展开运镜控制
+controls_lut	LUT	LUT
+controls_done	Done	完成
+controls_couldn_t_delete_lut	Couldn’t Delete LUT	无法删除 LUT
+controls_the_lut_could_not_be_deleted	The LUT could not be deleted.	该 LUT 未能删除。
+controls_ok	OK	确定
+controls_clear_x_2	Clear %1$s?	清除 %1$s？
+controls_this_removes_the_stored_lut_from	This removes the stored LUT from this device. This action cannot be undone.	这将从本机移除已存储的 LUT，且无法撤销。
+controls_clear_lut	Clear LUT	清除 LUT
+controls_cancel	Cancel	取消
+controls_import_cube	Import .cube	导入 .cube
+controls_exposure	Exposure	曝光
+controls_ev	""" EV"""	EV
+controls_split_comparison	Split comparison	分屏对比
+controls_split	Split	分屏
+controls_left_right	Left / Right	左 / 右
+controls_top_bottom	Top / Bottom	上 / 下
+controls_show_x_media	Show %1$s media	显示 %1$s 媒体
+controls_caching_x_x	CACHING %1$s %2$s	正在缓存 %1$s %2$s
+controls_retry	Retry	重试
+controls_listing_clips_on_camera	Listing clips on camera…	正在列出相机上的片段…
+controls_querying_card_storage	Querying card storage…	正在查询存储卡…
+controls_x_clip_x_found_so_far	%1$s clip%2$s found so far	目前已找到 %1$s 个片段%2$s
+controls_filters	Filters	筛选
+controls_clear_all	Clear all	全部清除
+controls_filter	FILTER	筛选
+controls_back	Back	返回
+controls_media	Media	媒体
+controls_focus_pull	FOCUS PULL	焦点转换
+controls_edit	Edit	编辑
+controls_next	Next	下一步
+controls_run	Run	运行
+controls_add_points	Add points	添加节点
+controls_no_marks_yet	No marks yet.	还没有标记点。
+controls_new_hold	NEW HOLD	新保持点
+controls_deleting_x_x	Deleting %1$s %2$s…	正在删除 %1$s %2$s…
+controls_x_of_x	%1$s of %2$s	%1$s / %2$s
+controls_keep_originals_downloaded_for_playback	Keep originals downloaded for playback.	保留已下载的原片以便回放。
+controls_originals_and_playback_proxies_downloaded_from	Originals and playback proxies downloaded from the camera.	从相机下载的原片与回放代理文件。
+controls_remove_downloaded_picture_files_while_keeping	Remove downloaded picture files while keeping the clip list.	删除已下载的图片文件，但保留片段列表。
+controls_checking	Checking…	正在检查…
+controls_could_not_read_the_cache	Could not read the cache.	无法读取缓存。
+controls_could_not_clear_the_cache_try	Could not clear the cache. Try again.	无法清除缓存，请重试。
+controls_clear_cache	Clear cache?	清除缓存？
+controls_delete_x_item_x_from_the	Delete %1$s item%2$s from the camera?	从相机删除 %1$s 个项目%2$s？
+controls_delete	Delete	删除
+controls_new_x_project	New %1$s project	新建 %1$s 项目
+controls_creates_a_blank_project_in_your	Creates a blank project in your workspace.	在你的工作区中创建一个空项目。
+controls_project_name	Project name	项目名称
+controls_create	Create	创建
+controls_leave_camera_wi_fi	Leave camera Wi-Fi?	离开相机 Wi-Fi？
+controls_we_ll_hop_to_home_wi	We\'ll hop to home Wi-Fi or cellular so you can sign in and pick a project. The camera reconnects automatically when you\'re done.	将临时切换到家用 Wi-Fi 或蜂窝网络，以便登录并选择项目；完成后相机会自动重连。
+controls_hop	Hop	切换
+controls_x_image_preview	%1$s image preview	%1$s 图片预览
+controls_return_to_multiview	Return to Multiview	返回多视角
+controls_operator_setup	Operator Setup	操作员设置
+controls_display_mode_unavailable	Display mode unavailable	显示模式不可用
+controls_waiting_for_live_view	WAITING FOR LIVE VIEW	正在等待实时画面
+controls_photo_preview_for_x	Photo preview for %1$s	%1$s 的照片预览
+controls_preparing_image	Preparing image…	正在准备图片…
+controls_back_to_media	Back to media	返回媒体
+controls_hide_photo_info	Hide photo info	隐藏照片信息
+controls_show_photo_info	Show photo info	显示照片信息
+controls_delete_all	Delete all	全部删除
+controls_delete_photo_from_the_camera_card	Delete photo from the camera card	从相机存储卡删除照片
+controls_share_photo	Share photo	分享照片
+controls_remove_from_favorites	Remove from favorites	取消收藏
+controls_add_to_favorites	Add to favorites	加入收藏
+controls_delete_this_photo_from_the_camera	Delete this photo from the camera?	从相机删除这张照片？
+controls_preview_of_x	Preview of %1$s	%1$s 的预览
+controls_no_shooting_data_in_this_file	No shooting data in this file	此文件没有拍摄数据
+controls_media_unavailable	Media unavailable	媒体不可用
+controls_this_media_is_no_longer_available	This media is no longer available.	该媒体已不可用。
+controls_close	Close	关闭
+controls_no_media_service_is_available_for	No media service is available for this camera.	此相机没有可用的媒体服务。
+controls_view_assist	View Assist	监看辅助
+controls_apply_this_monitor_tool_to_the	Apply this monitor tool to the displayed picture.	将此监看工具应用到当前画面。
+controls_show_the_native_monitor_in_hdr	Show the native monitor in HDR when the display supports it.	屏幕支持时以 HDR 显示原生监看画面。
+controls_picture	Picture	画面
+controls_processing	Processing	处理中
+controls_link_speed	Link Speed	链路速率
+controls_card_read_speed	Card Read Speed	读卡速率
+controls_test_link_speed	Test Link Speed	测试链路速率
+controls_testing	Testing…	正在测试…
+controls_test	Test	测试
+controls_coming_soon	Coming soon...	即将推出…
+controls_gyro_logging	Gyro logging	陀螺仪记录
+controls_log_gyro_with_camera_recordings	Log gyro with camera recordings	随相机录制记录陀螺仪数据
+controls_mount_this_phone_firmly_to_the	Mount this phone firmly to the camera. Synchronize exported logs in Gyroflow.	将此手机牢固固定在相机上。导出的日志可在 Gyroflow 中同步。
+controls_status	Status	状态
+controls_phone_mount	Phone mount	手机安装位置
+controls_choose_the_phone_s_position_relative	Choose the phone\'s position relative to the camera. Keep the mount unchanged during a take; rotating the whole rig needs no new selection.	选择手机相对相机的安装位置。单条拍摄中不要改动安装方式；整体转动相机无需重新选择。
+controls_configure	Configure	配置
+controls_open	Open	打开
+controls_remote_shutter	Remote shutter	远程快门
+controls_auto_rotate_feed	Auto-Rotate Feed	画面自动旋转
+controls_gyro_logs	Gyro logs	陀螺仪日志
+controls_saved_motion_logs	Saved motion logs	已保存的运动日志
+controls_share_a_log_with_the_matching	Share a log with the matching camera video, then select its lens and mount orientation in Gyroflow.	将日志与对应的相机视频一起分享，再在 Gyroflow 中选择镜头与安装方向。
+controls_share_a_log_with_the_matching_2	Share a log with the matching camera video, then select its lens in Gyroflow. A configured phone mount is included in each new log.	将日志与对应的相机视频一起分享，再在 Gyroflow 中选择镜头。每条新日志都会带上已配置的手机安装位置。
+controls_show_the_camera_s_exposure_meter	Show the camera\'s exposure meter at the picture\'s left edge in DISP 1. Auto and Manual use the camera reading without changing exposure settings.	在 DISP 1 下于画面左缘显示相机曝光表。自动与手动模式都只读取相机数值，不改变曝光设置。
+controls_anamorphic_desqueeze	Anamorphic Desqueeze	变形宽银幕还原
+controls_enabled	Enabled	已启用
+controls_look	Look	色彩风格
+controls_choose_look	Choose look	选择色彩风格
+controls_false_color	False Color	伪色
+controls_scale	Scale	刻度
+controls_reference_key	Reference key	参考色标
+controls_reference_display	Reference Display	参考显示
+controls_peaking	Peaking	峰值
+controls_sensitivity	Sensitivity	灵敏度
+controls_color	Color	颜色
+controls_mono_background	Mono background	单色背景
+controls_zebra	Zebra	斑马纹
+controls_units	Units	单位
+controls_highlight	Highlight	高光
+controls_midtone	Midtone	中间调
+controls_midtone_marks	Midtone marks	中间调标记
+controls_threshold	Threshold	阈值
+controls_colour	Colour	颜色
+controls_waveform	Waveform	波形图
+controls_mode	Mode	模式
+controls_brightness	Brightness	亮度
+controls_parade	Parade	分量图
+controls_histogram	Histogram	直方图
+controls_vectorscope	Vectorscope	矢量示波器
+controls_trace_zoom	Trace Zoom	轨迹缩放
+controls_traffic_lights	Traffic Lights	红绿灯
+controls_opacity	Opacity	不透明度
+controls_safe_border_clip	Safe Border Clip	安全边界上限
+controls_safe_border_crush	Safe Border Crush	安全边界下限
+controls_middle_gray	Middle Gray	中灰
+controls_panel	Panel	面板
+controls_hdr_display	HDR display	HDR 显示
+controls_save_current_settings	Save current settings	保存当前设置
+controls_save	Save	保存
+controls_save_preset	Save preset	保存预设
+controls_saves_the_camera_s_current_exposure	Saves the camera\'s current exposure and white balance.	保存相机当前的曝光与白平衡。
+controls_delete_preset	Delete preset?	删除预设？
+controls_x_is_removed_from_this_phone	%1$s is removed from this phone. The camera is unchanged.	已从本机移除 %1$s，相机端不受影响。
+controls_recall	Recall	调用
+controls_rename_preset	Rename preset	重命名预设
+controls_saves_the_monitor_as_it_is	Saves the monitor as it is now. The camera is unchanged.	按当前状态保存监看设置，相机端不受影响。
+controls_save_over_preset	Save over preset?	覆盖预设？
+controls_x_takes_the_monitor_as_it	%1$s takes the monitor as it is now.	%1$s 将采用当前监看状态。
+controls_join_the_same_camera_wi_fi	Join the same camera Wi-Fi as the sharing phone first. On that phone, open Operator Setup → Sharing → Show Wi-Fi code. Scan it with Camera, join the network, then return here.	先加入与分享手机相同的相机 Wi-Fi。在那台手机上打开 操作员设置 → 分享 → 显示 Wi-Fi 码，用相机扫描后加入网络，再回到这里。
+controls_no_shared_feeds_on_this_network	No shared feeds on this network. Check that both devices joined the same camera Wi-Fi and Share this feed is on. Allow Local Network if asked.	此网络没有共享画面。请确认两台设备加入了同一相机 Wi-Fi，且已开启「分享此画面」。如系统询问，请允许本地网络访问。
+controls_watch_a_feed	Watch a feed	观看画面
+controls_already_joined_choose_the_shared_feed	Already joined? Choose the shared feed below. Keep the camera connection inside the app on the sharing phone only.	已加入？在下方选择共享画面。相机连接只在分享手机的 App 内保持。
+controls_find_shared_feeds	Find shared feeds	查找共享画面
+controls_this_feed_needs_a_passcode	This feed needs a passcode.	此画面需要密码。
+controls_passcode	Passcode	密码
+controls_join	Join	加入
+controls_reconnecting_x_of_x	Reconnecting… %1$s of %2$s	正在重连… %1$s / %2$s
+controls_joining	Joining…	正在加入…
+controls_head_tracking_help	Drives the gimbal from this phone\'s own motion sensors, for a phone mounted on the operator\'s head. Turning it on captures shared forward; turn it off and on again to recenter.	用本机自身的运动传感器驱动云台，适用于把手机固定在操作者头上的场景。开启时会捕获共同的正前方；重新居中只需关闭后再打开。

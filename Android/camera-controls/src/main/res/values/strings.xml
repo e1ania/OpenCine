@@ -200,4 +200,5 @@
     <string name="controls_join">Join</string>
     <string name="controls_reconnecting_x_of_x">Reconnecting… %1$s of %2$s</string>
     <string name="controls_joining">Joining…</string>
+    <string name="controls_head_tracking_help">Drives the gimbal from this phone\'s own motion sensors, for a phone mounted on the operator\'s head. Turning it on captures shared forward; turn it off and on again to recenter.</string>
 </resources>

@@ -6,6 +6,7 @@ import android.os.SystemClock
 import android.util.Log
 
 import com.opencapture.opencine.motion.GimbalProgram
+import com.opencapture.opencine.motion.GimbalWaypoint
 import com.opencapture.opencine.vocabulary.ApertureStrategy
 import com.opencapture.opencine.vocabulary.CameraCommands
 import com.opencapture.opencine.vocabulary.CameraModel
@@ -703,6 +704,43 @@ class DatalinkDriver(
 
     fun clearNativeCurveTargets() = nativeCurveDispatch.clear()
 
+    /**
+     * One phone-IMU head-tracking target (Swift `GimbalNativeTargetStream`): the newest target
+     * wins over whatever is still queued, an identical payload is dropped so a still head lets
+     * the move finish, and a target older than 120 ms never reaches the wire. [nativeCurveDispatch]
+     * paces it at 40 ms, the same cadence the program runner gets.
+     *
+     * The gate is the runner's ([nativeGimbalTargetIsSafe]): a target the live pose cannot reach,
+     * or feedback older than 300 ms, is refused instead of sent.
+     *
+     * @return false when the target cannot legally go out; the caller stops driving.
+     */
+    fun noteHeadTrackTarget(target: GimbalWaypoint): Boolean {
+        if (closed.get() || !DjiNative.isAvailable) return false
+        val feedback = readNativeProgramFeedback()
+        val payload = feedback?.let {
+            CameraCommands.gimbalTimedTarget(target, it.pose, it.nativePitch, null, HEAD_TRACK_DURATION_S)
+        } ?: return false
+        if (!nativeGimbalTargetIsSafe(target, feedback, SystemClock.elapsedRealtimeNanos() / 1e9)) return false
+        nativeProgramUsed.set(true)
+        nativeCurveDispatch.note(payload)
+        return true
+    }
+
+    /**
+     * Stop head driving: drop the mailbox so no queued target lands after the STOP, then send one
+     * relative-zero stop. Serial TX keeps the stop behind whatever was already written.
+     */
+    fun stopHeadTrackTarget() {
+        if (closed.get() || !DjiNative.isAvailable) return
+        nativeCurveDispatch.clear()
+        if (!nativeProgramUsed.getAndSet(false)) return
+        enqueueTx {
+            sendDumlLocked(0x04, CameraCommands.CMD_GIMBAL_ANGLE, CameraCommands.gimbalTimedStop(), 0,
+                CameraCommands.RX_GIMBAL, CameraCommands.SENDER_APP)
+        }
+    }
+
     private fun enqueueTx(body: () -> Unit) {
         if (closed.get() || sendExecutor.isShutdown) return
         val epoch = nativeFeedbackEpoch.get()
@@ -1379,3 +1417,9 @@ class DatalinkDriver(
             )
     }
 }
+
+/**
+ * Command duration of one head-tracking target: 100 ms, the firmware's 0.1 s resolution. It is the
+ * completion request, not an end-to-end latency promise; the next target replaces it first.
+ */
+private const val HEAD_TRACK_DURATION_S: Double = 0.1

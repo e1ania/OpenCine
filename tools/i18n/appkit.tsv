@@ -1,0 +1,123 @@
+name	en	zh
+appkit_announcing_over_bluetooth	announcing over Bluetooth	正在通过蓝牙广播
+appkit_pair_a_new_camera_to_start	Pair a new camera to start monitoring.	配对一台新相机即可开始监看。
+appkit_open_multiview	Open Multiview	打开多视角
+appkit_media_library	Media library	媒体库
+appkit_settings	Settings	设置
+appkit_pair_a_new_camera	Pair a new camera	配对相机
+appkit_rename_camera	Rename camera	重命名相机
+appkit_give_this_camera_a_name_you	Give this camera a name you\'ll recognize.	给这台相机起个你认得出的名字。
+appkit_name	Name	名称
+appkit_save	Save	保存
+appkit_cancel	Cancel	取消
+appkit_rename_setup	Rename setup	重命名连接配置
+appkit_name_this_connection_setup_leave_it	Name this connection setup. Leave it blank to use the default name.	给这套连接配置起个名字，留空则使用默认名称。
+appkit_remove_camera	Remove camera?	移除相机？
+appkit_this_removes_x_from_this_phone	This removes %1$s from this phone. You can pair it again later.	这会将 %1$s 从本机移除，之后仍可重新配对。
+appkit_remove	Remove	移除
+appkit_rename	Rename	重命名
+appkit_stop_recording	Stop recording?	停止录制？
+appkit_start_recording	Start recording?	开始录制？
+appkit_stop	Stop	停止
+appkit_start	Start	开始
+appkit_editing_x	Editing %1$s	正在编辑 %1$s
+appkit_tap_an_eye_to_show_or	Tap an eye to show or hide it	点按眼睛图标可显示或隐藏
+appkit_done	Done	完成
+appkit_drag_to_set	drag to set	拖动设置
+appkit_camera	Camera	相机
+appkit_not_set	Not set	未设置
+appkit_multiview	Multiview	多视角
+appkit_ok	OK	确定
+appkit_close_anyway	Close anyway	仍然关闭
+appkit_exit_multiview	Exit Multiview	退出多视角
+appkit_guides	GUIDES	辅助线
+appkit_layout	LAYOUT	布局
+appkit_multiview_tools	Multiview tools	多视角工具
+appkit_disp	DISP	显示
+appkit_add_camera	Add camera	添加相机
+appkit_tc_x	TC %1$s	时码 %1$s
+appkit_looking_for_nearby_cameras	Looking for nearby cameras…	正在搜索附近的相机…
+appkit_timecode_jam	Timecode Jam	时码同步
+appkit_mode	Mode	模式
+appkit_rec_run_counts_only_while_recording	Rec Run counts only while recording. Free Run counts all the time.	记录运行仅在录制时计时，自由运行则一直计时。
+appkit_set	Set	设置
+appkit_cameras	Cameras	相机
+appkit_each_camera_counts_from_the_start	Each camera counts from the start written to it, a few frames apart at most. Cameras that are recording or have Rec TC off are skipped.	每台相机写入起始时码后自行计时，彼此最多相差几帧。正在录制或关闭记录时码的相机会被跳过。
+appkit_swift_core	Swift core	Swift 核心
+appkit_swift_core_isn_t_loaded_build	Swift core isn\'t loaded. Build with `just android-core` on an arm64 device.	Swift 核心未加载。请在 arm64 设备上用 `just android-core` 构建。
+appkit_bluetooth	Bluetooth	蓝牙
+appkit_turn_on	Turn on	开启
+appkit_open_settings	Open Settings	打开设置
+appkit_allow	Allow	允许
+appkit_location	Location	位置信息
+appkit_android_10_and_11_only_find	Android 10 and 11 only find Bluetooth cameras while Location is on.	Android 10 和 11 仅在位置信息开启时才能发现蓝牙相机。
+appkit_still_looking	Still looking	仍在搜索
+appkit_before_you_pair	Before you pair	配对之前
+appkit_choose_the_network	Choose the network	选择网络
+appkit_this_phone_is_on	THIS PHONE IS ON	本机已连接
+appkit_connected_password_saved	Connected · password saved	已连接 · 密码已保存
+appkit_connected	Connected	已连接
+appkit_saved_on_this_phone	SAVED ON THIS PHONE	已保存在本机
+appkit_password_saved	Password saved	密码已保存
+appkit_nearby	NEARBY	附近
+appkit_scan_again	Scan again	重新扫描
+appkit_network	NETWORK	网络
+appkit_this_phone_s_current_network	This phone’s current network	本机当前网络
+appkit_this_phone_joins_it_too	This phone joins it too	本机也将加入该网络
+appkit_before_you_connect	BEFORE YOU CONNECT	连接之前
+appkit_wpa2_or_wpa2_wpa3_mixed	WPA2 or WPA2/WPA3 mixed	WPA2 或 WPA2/WPA3 混合
+appkit_wpa3_only_networks_can_refuse_some	WPA3-only networks can refuse some cameras.	仅支持 WPA3 的网络可能会拒绝部分相机。
+appkit_devices_can_see_each_other	Devices can see each other	设备之间可以互相发现
+appkit_guest_networks_with_client_isolation_block	Guest networks with client isolation block the picture.	开启客户端隔离的访客网络会导致画面无法传输。
+appkit_camera_within_range	Camera within range	相机在范围内
+appkit_the_camera_leaves_its_own_wi	The camera leaves its own Wi-Fi and joins this one.	相机会离开自身的 Wi-Fi 并加入这个网络。
+appkit_password	PASSWORD	密码
+appkit_saved_on_this_phone_multiview_can	Saved on this phone. Multiview can reuse it.	已保存在本机，多视角可直接复用。
+appkit_hotspot_is_on	Hotspot is on	热点已开启
+appkit_hotspot_not_detected_yet_it_can	Hotspot not detected yet. It can appear once the camera joins.	尚未检测到热点，相机加入后可能会出现。
+appkit_in_settings_hotspot	IN SETTINGS › HOTSPOT	设置 › 热点
+appkit_turn_on_hotspot	Turn on Hotspot	开启热点
+appkit_lets_the_camera_join_this_phone	Lets the camera join this phone.	让相机接入本机。
+appkit_use_the_2_4_ghz_band	Use the 2.4 GHz band	使用 2.4 GHz 频段
+appkit_every_x_camera_supports_2_4	Every %1$s camera supports 2.4 GHz.	所有 %1$s 相机均支持 2.4 GHz。
+appkit_hotspot_name	HOTSPOT NAME	热点名称
+appkit_hotspot_name_2	Hotspot name	热点名称
+appkit_the_camera_is_looking_for_this	The camera is looking for this phone’s hotspot…	相机正在查找本机热点…
+appkit_the_network_name_shown_in_settings	The network name shown in Settings › Hotspot.	显示在 设置 › 热点 中的网络名称。
+appkit_hotspot_password	HOTSPOT PASSWORD	热点密码
+appkit_android_keeps_it_private_copy_it	Android keeps it private: copy it from Settings › Hotspot once. It is remembered here.	Android 不会公开它：请先从 设置 › 热点 复制一次，本机会记住。
+appkit_this_phone_s_hotspot	THIS PHONE’S HOTSPOT	本机热点
+appkit_finishing_camera_scan	Finishing camera scan…	正在结束相机扫描…
+appkit_connecting	Connecting…	正在连接…
+appkit_other_network	Other network…	其他网络…
+appkit_connect_over_wi_fi	Connect over Wi-Fi	通过 Wi-Fi 连接
+appkit_connect_over_hotspot	Connect over Hotspot	通过热点连接
+appkit_cameras_are_using_this_network_remove	Cameras are using this network. Remove them before changing it.	有相机正在使用该网络，更改前请先移除。
+appkit_other_network_2	Other network	其他网络
+appkit_network_name	Network name	网络名称
+appkit_next	Next	下一步
+appkit_password_2	Password	密码
+appkit_report_unavailable	Report unavailable	无法发送报告
+appkit_this_build_cannot_send_a_report	This build cannot send a report. Use Share Diagnostics in the pairing menu, or Diagnostic options in System, to save a diagnostic report.	此版本无法发送报告。请使用配对菜单中的「分享诊断」，或「系统」中的「诊断选项」保存诊断报告。
+appkit_report_a_problem	Report a problem	反馈问题
+appkit_tell_us_what_happened_technical_details	Tell us what happened. Technical details stay off unless you include them. You can attach up to three photos. Sending does not turn on automatic reports.	请描述发生了什么。除非你主动包含，技术详情默认关闭。最多可附三张照片。发送不会开启自动报告。
+appkit_discard_the_queued_report_before_sending	Discard the queued report before sending another.	请先丢弃队列中的报告，再发送新的。
+appkit_what_happened	What happened?	发生了什么？
+appkit_reply_email_optional	Reply email (optional)	回复邮箱（可选）
+appkit_include_technical_details	Include technical details	包含技术详情
+appkit_off_by_default_review_the_preview	Off by default. Review the preview before sending. App and device versions, connection events and errors. No footage.	默认关闭。发送前请先查看预览。仅包含 App 与设备版本、连接事件和错误，不包含影像。
+appkit_technical_details_preview	Technical details preview	技术详情预览
+appkit_photos_or_screenshots_optional	Photos or screenshots (optional)	照片或截图（可选）
+appkit_choose_up_to_3_images_you	Choose up to 3 images you have permission to share. Location metadata is removed. Not taken automatically. Images are sent only with this report.	最多选择 3 张你有权分享的图片。位置信息会被移除。不会自动拍摄。图片仅随本次报告发送。
+appkit_add_photos_or_screenshots	Add photos or screenshots	添加照片或截图
+appkit_preparing_images	Preparing images…	正在准备图片…
+appkit_selected_photo_x	Selected photo %1$s	已选照片 %1$s
+appkit_opencapture_receives_this_through_sentry_sending	OpenCapture receives this through Sentry. Sending does not turn on automatic reports. Only share images you have permission to send. Do not include passwords or other sensitive information.	OpenCapture 通过 Sentry 接收此内容。发送不会开启自动报告。请只分享你有权发送的图片，不要包含密码或其他敏感信息。
+appkit_reporting_privacy	Reporting Privacy	报告隐私
+appkit_send_report	Send report	发送报告
+appkit_discard	Discard	丢弃
+appkit_help_improve_x	Help improve %1$s	帮助改进 %1$s
+appkit_optional_crash_error_and_feed_dropout	Optional crash, error and feed-dropout reports are used only to improve app stability and reliability. Sent to OpenCapture through Sentry. Automatic reports exclude all images. No footage, screenshots or GPS location. You can change this in System.	可选的崩溃、错误和画面中断报告仅用于提升 App 的稳定性与可靠性，通过 Sentry 发送给 OpenCapture。自动报告不包含任何图片，也不包含影像、截图或 GPS 位置。你可以在「系统」中更改。
+appkit_reporting_privacy_2	Reporting privacy	报告隐私
+appkit_enable_automatic_reports	Enable automatic reports	启用自动报告
+appkit_not_now	Not now	以后再说

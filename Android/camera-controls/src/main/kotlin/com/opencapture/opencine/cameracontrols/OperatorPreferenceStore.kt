@@ -111,6 +111,13 @@ open class OperatorPreferenceStore @JvmOverloads constructor(
         motionPreferences(context).gimbalStickSensitivity = value
     }
 
+    /** Phone-IMU head tracking (experimental): off unless the operator turns it on in Gimbal settings. */
+    fun headTrackingEnabled(context: Context): Boolean = motionPreferences(context).headTrackingEnabled
+
+    fun setHeadTrackingEnabled(context: Context, value: Boolean) {
+        motionPreferences(context).headTrackingEnabled = value
+    }
+
     fun virtualJoystickInvertPan(context: Context): Boolean = motionPreferences(context).virtualJoystickInvertPan
 
     fun setVirtualJoystickInvertPan(context: Context, value: Boolean) {

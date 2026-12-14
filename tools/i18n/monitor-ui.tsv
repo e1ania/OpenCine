@@ -1,0 +1,212 @@
+name	en	zh
+monitor_settings_language	Language	语言
+monitor_settings_language_system	System Default	跟随系统
+monitor_view_assists	view assists	辅助显示
+monitor_ev	EV	曝光补偿
+monitor_your_cameras	Your cameras	你的相机
+monitor_no_cameras_saved_yet	No cameras saved yet	还没有保存的相机
+monitor_cancel	Cancel	取消
+monitor_cancel_connecting_to_x	Cancel connecting to %1$s	取消连接 %1$s
+monitor_scanning	SCANNING	正在扫描
+monitor_rename_setup	Rename setup	重命名连接配置
+monitor_forget_x_setup	Forget %1$s setup	忘记 %1$s 的连接配置
+monitor_add_setup	Add setup	添加连接配置
+monitor_remove_from_favorites	Remove from favorites	取消收藏
+monitor_add_to_favorites	Add to favorites	加入收藏
+monitor_x_frames	%1$s frames	%1$s 帧
+monitor_grid_view	Grid view	网格视图
+monitor_list_view	List view	列表视图
+monitor_sort_clips	Sort clips	排序片段
+monitor_filter	Filter	筛选
+monitor_temp	Temp	温度
+monitor_storage	Storage	存储
+monitor_camera	Camera	相机
+monitor_lens	Lens	镜头
+monitor_more	MORE ⌄	更多 ⌄
+monitor_disp_2_clean	DISP 2 clean	DISP 2 纯净
+monitor_disp_1_live	DISP 1 live	DISP 1 实时
+monitor_disp	DISP	显示
+monitor_false_color	False Color	伪色
+monitor_recenter_focus	Recenter focus	焦点重新居中
+monitor_orientation	Orientation	方向
+monitor_show_db_values	Show dB values	显示 dB 数值
+monitor_horizontal	Horizontal	水平
+monitor_vertical	Vertical	垂直
+monitor_thirds	Thirds	三分法
+monitor_phi_grid	Phi Grid	黄金分割网格
+monitor_diagonal	Diagonal	对角线
+monitor_frame_scale	Frame scale	画面缩放
+monitor_mask_outside_frame	Mask outside frame	遮罩画面外区域
+monitor_mask_opacity	Mask opacity	遮罩不透明度
+monitor_guide_opacity	Guide opacity	辅助线不透明度
+monitor_custom_ratio	Custom ratio	自定义比例
+monitor_x_size	%1$s size	%1$s 尺寸
+monitor_ratio	Ratio	比例
+monitor_1_00_2_00_in_0	1.00×\u20132.00× in 0.01 increments.	1.00×–2.00×，步进 0.01。
+monitor_direction	Direction	方向
+monitor_traffic_lights	Traffic Lights	红绿灯
+monitor_show	Show	显示
+monitor_crush_clip_compensation	Crush/Clip Compensation	死黑/死白补偿
+monitor_sensitivity	Sensitivity	灵敏度
+monitor_color	Color	颜色
+monitor_mono_background	Mono background	单色背景
+monitor_scale	Scale	刻度
+monitor_read	Read	读数
+monitor_reference_key	REFERENCE KEY	参考色卡
+monitor_reference_display	Reference Display	参考显示
+monitor_units	Units	单位
+monitor_highlight	Highlight	高光
+monitor_midtone	Midtone	中间调
+monitor_midtone_marks	Midtone marks	中间调标记
+monitor_threshold	Threshold	阈值
+monitor_waiting_for_picture	Waiting for picture	正在等待画面
+monitor_privacy	Privacy	隐私
+monitor_terms	Terms	条款
+monitor_no_level_data	No level data	无水平仪数据
+monitor_destination	DESTINATION	目标位置
+monitor_coming_soon	Coming soon	即将推出
+monitor_share	SHARE	分享
+monitor_back	Back	返回
+monitor_options	Options	选项
+monitor_hop_to_internet	Hop to internet	跳转到互联网
+monitor_project	Project	项目
+monitor_loading_projects	Loading projects…	正在加载项目…
+monitor_retry	Retry	重试
+monitor_select_a_project	Select a project	选择项目
+monitor_no_projects	No projects	暂无项目
+monitor_create_new_project	Create new project	新建项目
+monitor_export	EXPORT	导出
+monitor_filename	Filename	文件名
+monitor_file	File	文件
+monitor_destination_x	Destination: %1$s	目标位置：%1$s
+monitor_collapse	Collapse	收起
+monitor_nothing_in_this_tab_to_filter	Nothing in this tab to filter by.	此标签页内没有可筛选的内容。
+monitor_clear_all_filters	Clear all filters	清除所有筛选
+monitor_start_new_session	Start new session	开始新场次
+monitor_show_x_media	Show %1$s media	显示 %1$s 媒体
+monitor_step_x_of_x	STEP %1$s OF %2$s	第 %1$s 步，共 %2$s 步
+monitor_pair_a_camera	Pair a camera	配对相机
+monitor_target	TARGET	目标
+monitor_report_a_problem	Report a problem	反馈问题
+monitor_share_diagnostics	Share Diagnostics	分享诊断
+monitor_watch_a_feed	Watch a feed	观看画面
+monitor_preparing_playback	Preparing playback…	正在准备回放…
+monitor_mode	Mode	模式
+monitor_brightness	Brightness	亮度
+monitor_raise_trace_intensity_in_bright_light	Raise trace intensity in bright light.	强光下提高轨迹亮度。
+monitor_encoded_code_percentage_source_calibration_unavailable	Encoded code percentage. Source calibration unavailable.	编码值百分比。源设备标定不可用。
+monitor_guide_lines	GUIDE LINES	辅助线
+monitor_trace_zoom	Trace Zoom	轨迹缩放
+monitor_magnifies_only_the_chroma_trace_the	Magnifies only the chroma trace; the graticule stays at unity.	仅放大色度轨迹，刻度网格保持 1:1。
+monitor_raise_trace_intensity_when_the_chroma	Raise trace intensity when the chroma plot is hard to read.	色度图不易辨认时提高轨迹亮度。
+monitor_safe_clip	Safe clip	安全上限
+monitor_safe_crush	Safe crush	安全下限
+monitor_middle_gray	Middle gray	中灰
+monitor_opacity	Opacity	不透明度
+monitor_share_selected	Share selected	分享所选
+monitor_delete_selected	Delete selected	删除所选
+monitor_x_selected	%1$s selected	已选 %1$s 项
+monitor_select_all	Select all	全选
+monitor_all	All	全部
+monitor_share_2	Share	分享
+monitor_camera_battery_x_percent	Camera battery %1$s percent	相机电量 %1$s%%
+monitor_camera_battery_unavailable	Camera battery unavailable	相机电量不可用
+monitor_ramp	RAMP	渐变
+monitor_preset_ramp_x	PRESET RAMP  %1$s	预设渐变  %1$s
+monitor_sign_in	Sign in	登录
+monitor_log_out	Log out	退出登录
+monitor_not_configured	Not configured	未配置
+monitor_signed_out	Signed out	已退出登录
+monitor_connected	Connected	已连接
+monitor_connection	Connection	连接
+monitor_current_transport	Current Transport	当前传输方式
+monitor_phase	Phase	阶段
+monitor_camera_wi_fi	Camera Wi-Fi	相机 Wi-Fi
+monitor_saved	Saved	已保存
+monitor_none	None	无
+monitor_layout_for	Layout For	布局对象
+monitor_ev_meter	EV Meter	曝光表
+monitor_enabled	Enabled	已启用
+monitor_lut	LUT	LUT
+monitor_look	Look	色彩风格
+monitor_choose_look	Choose look	选择色彩风格
+monitor_open	Open	打开
+monitor_remote_shutter	Remote shutter	远程快门
+monitor_auto_rotate_feed	Auto-Rotate Feed	画面自动旋转
+monitor_input_orientation	Input & orientation	输入与方向
+monitor_gimbal	Gimbal	云台
+monitor_joystick_sensitivity	Joystick sensitivity	摇杆灵敏度
+monitor_head_tracking_experimental	Head Tracking (Experimental)	头部追踪（实验性）
+monitor_on_screen_joystick	On-screen joystick	屏幕摇杆
+monitor_size	Size	大小
+monitor_invert_pan	Invert pan	反转平移
+monitor_invert_tilt	Invert tilt	反转俯仰
+monitor_dead_zone	Dead zone	死区
+monitor_response_curve	Response curve	响应曲线
+monitor_controller	Controller	控制器
+monitor_gimbal_joystick	Gimbal joystick	云台摇杆
+monitor_gamepad	Gamepad	手柄
+monitor_short_confirmation_pulses_for_switches_settings	Short confirmation pulses for switches, settings and controls.	开关、设置和控件触发时给一次短促确认振动。
+monitor_prevents_auto_lock_while_this_app	Prevents auto-lock while this app is open. A monitor should stay lit.	本 App 打开时阻止自动锁屏，监看时屏幕应保持常亮。
+monitor_touch_safety	Touch & safety	触控与安全
+monitor_record_confirmation	Record confirmation	录制确认
+monitor_ask_before_starting_or_stopping_recording	Ask before starting or stopping recording to prevent mistaps.	开始或停止录制前先确认，避免误触。
+monitor_haptics	Haptics	触感反馈
+monitor_keep_screen_awake	Keep screen awake	保持屏幕常亮
+monitor_panel	Panel	面板
+monitor_hdr_display	HDR display	HDR 显示
+monitor_recording_border	Recording Border	录制边框
+monitor_device_battery	Device Battery	设备电量
+monitor_operator_setup	Operator Setup	操作员设置
+monitor_disconnect	Disconnect	断开连接
+monitor_active_link	Active link	当前链路
+monitor_no_camera_connected	No camera connected	未连接相机
+monitor_full_resolution_caching	Full Resolution Caching	全分辨率缓存
+monitor_local_media_cache	Local Media Cache	本地媒体缓存
+monitor_cache_limit	Cache Limit	缓存上限
+monitor_clear_cache	Clear Cache	清除缓存
+monitor_clearing	Clearing…	正在清除…
+monitor_clear	Clear	清除
+monitor_app_information	App Information	App 信息
+monitor_theme	Theme	主题
+monitor_protocol_implementation	Protocol Implementation	协议实现
+monitor_app_version	App Version	App 版本
+monitor_project_legal	Project & Legal	项目与法律信息
+monitor_source_code	Source Code	源代码
+monitor_what_this_app_stores_on_this	What this app stores on this phone.	本 App 在此手机上存储的内容。
+monitor_licenses	Licenses	许可证
+monitor_apache_2_0_and_third_party	Apache 2.0 and third-party notices.	Apache 2.0 与第三方声明。
+monitor_notice	NOTICE	声明
+monitor_attribution_shipped_with_the_app	Attribution shipped with the app.	随 App 分发的署名信息。
+monitor_tell_us_what_happened_in_the	Tell us what happened in the app. Choose whether to include technical details and an email for a reply.	请描述 App 中出现的问题。可选择是否附上技术详情和用于回复的邮箱。
+monitor_help_feedback	Help & Feedback	帮助与反馈
+monitor_report_status	Report status	报告状态
+monitor_report_id	Report ID	报告编号
+monitor_use_this_id_if_you_follow	Use this ID if you follow up.	后续跟进时请提供此编号。
+monitor_queued_report	Queued report	队列中的报告
+monitor_remove_the_unsent_report_from_this	Remove the unsent report from this phone.	将未发送的报告从本机移除。
+monitor_discard	Discard	丢弃
+monitor_automatic_error_reports	Automatic error reports	自动错误报告
+monitor_off	Off	关闭
+monitor_reporting_privacy	Reporting Privacy	报告隐私
+monitor_what_reports_contain_retention_and_how	What reports contain, retention, and how to request deletion.	报告包含什么、保留多久，以及如何请求删除。
+monitor_diagnostic_options	Diagnostic options	诊断选项
+monitor_save_or_remove_reports_on_this	Save or remove reports on this phone	在本机保存或移除报告
+monitor_save_diagnostic_report	Save diagnostic report	保存诊断报告
+monitor_keep_a_copy_or_share_it	Keep a copy or share it with support.	留一份副本，或分享给支持人员。
+monitor_save	Save	保存
+monitor_delete_saved_feed_reports	Delete saved feed reports	删除已保存的画面中断报告
+monitor_delete	Delete	删除
+monitor_parade	Parade	逐帧检查
+monitor_filter_format	FORMAT	格式
+monitor_filter_resolution	RESOLUTION	分辨率
+monitor_filter_size	SIZE	大小
+monitor_filter_shape	SHAPE	形状
+monitor_filter_date	DATE	日期
+monitor_filter_rating	RATING	评分
+monitor_filter_colour	COLOUR	色温
+monitor_filter_storage	STORAGE	存储
+monitor_filter_session	SESSION	场次
+monitor_filter_start	Start	开始
+monitor_filter_end	End	结束
+monitor_filter_follow_latest	FOLLOW LATEST	跟随最新

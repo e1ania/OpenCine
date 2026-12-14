@@ -410,6 +410,126 @@ class PocketCameraSession(
 
     val liveGimbalWaypoint: GimbalWaypoint?
         get() = lastNativeGimbalPose?.copy(zoom = _zoomReadout.value)
+
+    // --- Phone IMU head tracking -----------------------------------------------------------
+    // The Android twin of iOS `HeadphoneMotionBridge` plus `beginNativeHeadTrack` /
+    // `updateNativeHeadTrack` / `endNativeHeadTrack`: the phone's own fused rotation drives the
+    // gimbal through the same newest-target mailbox the program runner uses. `HeadTrackNative`
+    // holds the math (SET-relative nose vector, reach clamp, continuous native pitch) and
+    // `PhoneHeadTracker` holds the sensor; this is the ownership layer.
+
+    /** The operator's switch. The sensor stays registered only while it is on. */
+    @Volatile private var headTrackWanted = false
+    private var headTrackStarted = false
+
+    /** A head-tracking run; a late stop from an older run must not end a newer one. */
+    private var headTrackToken: Long? = null
+
+    /**
+     * Never reused, not even after [endHeadTrackDrive] clears the token: reuse would let a stop
+     * queued by the previous run match the current one and cut a fresh session short.
+     */
+    private var headTrackGeneration: Long = 0
+
+    private val headTrackSink: PhoneHeadTracker.Sink = object : PhoneHeadTracker.Sink {
+        override fun headTrackCanDrive(): Boolean = datalink != null && phase == ConnectionPhase.LIVE &&
+            !gimbalStickHeld && !moveDriving && !_gimbalMoveRunning.value
+
+        /** A pose older than the declared feedback age is not a pose: the gimbal may have moved. */
+        override fun liveGimbalPose(): GimbalWaypoint? {
+            val feedback = datalink?.latestNativeProgramFeedback ?: return null
+            val age = SystemClock.elapsedRealtimeNanos() / 1e9 - feedback.receivedAt
+            val maxAge = pocketGimbal.feedbackMaxAge.inWholeMilliseconds / 1000.0
+            return if (age >= 0.0 && age <= maxAge) feedback.pose else null
+        }
+
+        override fun gimbalMode(): GimbalMode = _gimbalMode.value
+
+        override fun beginNativeHeadTrack(): Long? = beginHeadTrackDrive()
+
+        override fun updateNativeHeadTrack(target: GimbalWaypoint, token: Long): Boolean =
+            updateHeadTrackDrive(target, token)
+
+        override fun endNativeHeadTrack(token: Long) = endHeadTrackDrive(token)
+
+        override fun note(text: String) = DjiLog.log("info", "headtrack", "note", text)
+    }
+
+    private val headTracker: PhoneHeadTracker by lazy { PhoneHeadTracker(appContext, headTrackSink) }
+
+    /** Take the gimbal for head tracking: drop any programmed move and the stick's ownership. */
+    fun beginHeadTrackDrive(): Long? {
+        if (datalink?.isClosed != false) return null
+        if (_gimbalMoveRunning.value) cancelProgrammedMove()
+        endGimbalStick()
+        headTrackGeneration += 1
+        headTrackToken = headTrackGeneration
+        return headTrackToken
+    }
+
+    /** One target, if this token still owns the run and the gimbal accepts it. */
+    fun updateHeadTrackDrive(target: GimbalWaypoint, token: Long): Boolean {
+        if (headTrackToken != token) return false
+        return datalink?.noteHeadTrackTarget(target) == true
+    }
+
+    fun endHeadTrackDrive(token: Long) {
+        if (headTrackToken != token) return
+        headTrackToken = null
+        datalink?.stopHeadTrackTarget()
+    }
+
+    /**
+     * Restore the stored switch without touching the sensor: a cold start usually has no camera
+     * yet, and the sensor should not run until there is a link to drive. The next LIVE starts it
+     * and captures shared forward.
+     */
+    fun restoreHeadTrackingPreference(enabled: Boolean) {
+        headTrackWanted = enabled
+    }
+
+    /** Turn phone-IMU head tracking on (capturing shared forward now) or off. */
+    fun setHeadTrackingEnabled(enabled: Boolean) {
+        if (!enabled) {
+            headTrackWanted = false
+            stopHeadTracker()
+            return
+        }
+        headTrackWanted = true
+        headTrackStarted = headTracker.start()
+        if (!headTrackStarted) {
+            headTrackWanted = false
+            DjiLog.log("warning", "headtrack", "unavailable", "This phone has no rotation vector sensor")
+            return
+        }
+        headTracker.calibrate()
+    }
+
+    /** Capture shared forward again without dropping the switch (Recalibrate). */
+    fun recalibrateHeadTracking() {
+        if (headTrackWanted) headTracker.calibrate()
+    }
+
+    /**
+     * A stored switch survives a reconnect: a fresh link re-registers the sensor and captures
+     * shared forward again. Re-capturing is unconditional because a link that dropped without a
+     * full disconnect keeps the sensor registered but drops the lock, and an uncalibrated tracker
+     * would silently drive nothing.
+     */
+    private fun resumeHeadTrackingIfWanted() {
+        if (!headTrackWanted) return
+        if (!headTrackStarted) headTrackStarted = headTracker.start()
+        if (headTrackStarted) headTracker.calibrate()
+    }
+
+    val isHeadTrackingEnabled: Boolean get() = headTrackWanted
+
+    private fun stopHeadTracker() {
+        if (!headTrackStarted) return
+        headTrackStarted = false
+        headTracker.stop()
+    }
+
     private val commandTimeoutsAt = mutableListOf<Long>()
 
     var connectedCamera: FoundCamera? = null
@@ -993,6 +1113,9 @@ class PocketCameraSession(
         frameJob?.cancel()
         resetGimbalControls()
         endGimbalStick()
+        // The switch is the operator's stored choice: a lost link parks the sensor instead of
+        // clearing it, and the next LIVE re-captures shared forward.
+        stopHeadTracker()
         // Cancel, do not fail, the suspended control round-trips. A waiter
         // resumed with a runtime exception escapes its fire-and-forget
         // `scope.launch` and crashes the process (#348). CancellationException
@@ -1594,7 +1717,9 @@ class PocketCameraSession(
     /** Stay on LIVE while recovering so the monitor (last frame) is not unmounted. */
     private fun publishPhase(next: ConnectionPhase) {
         if (holdsMonitor && _phase.value == ConnectionPhase.LIVE && next != ConnectionPhase.IDLE) return
+        val wasLive = _phase.value == ConnectionPhase.LIVE
         _phase.value = next
+        if (next == ConnectionPhase.LIVE && !wasLive) resumeHeadTrackingIfWanted()
     }
 
     private fun startFrameRouter() {
