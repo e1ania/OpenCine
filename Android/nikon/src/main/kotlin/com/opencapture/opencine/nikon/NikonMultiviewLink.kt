@@ -120,7 +120,7 @@ public sealed class NikonMultiviewLinkError(message: String) : Exception(message
 /** The member link's operator copy. Swift twin: `NikonMultiviewCopy`. */
 public object NikonMultiviewCopy {
     /** The automatic repairs are spent (the same words as every app's Multiview). */
-    public const val COULD_NOT_RESTORE: String = "Could not restore preview. Tap Reconnect to try again."
+    public const val COULD_NOT_RESTORE: String = "无法恢复预览。点「重连」重试。"
 
     /** Another device holds the body: nothing here takes it back. */
     public fun heldBy(holder: String?): String =

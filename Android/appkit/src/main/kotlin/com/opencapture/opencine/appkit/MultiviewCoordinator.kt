@@ -270,41 +270,41 @@ public class MultiviewNetworkStorage(
 
 /** The coordinator's operator copy, the same in every app. Swift twin: `MultiviewCopy`. */
 public object MultiviewCopy {
-    public const val ADD_CAMERA: String = "Add camera"
-    public const val APPROVE_ON_CAMERA: String = "Connecting · approve on camera"
-    public const val CONNECTING_PREVIEW: String = "Connecting normal preview"
-    public const val WAITING_FOR_VIDEO: String = "Waiting for video"
-    public const val LIVE: String = "Live · Video mode"
-    public const val RECONNECTING: String = "Reconnecting…"
-    public const val COULD_NOT_CONNECT: String = "Could not connect"
-    public const val COULD_NOT_CONNECT_PREVIEW: String = "Could not connect preview"
-    public const val COULD_NOT_RESTORE: String = "Could not restore preview. Tap Reconnect to try again."
-    public const val SHARED_NETWORK_LOST: String = "Shared network unavailable. Rejoin it, then reconnect this camera."
+    public const val ADD_CAMERA: String = "添加相机"
+    public const val APPROVE_ON_CAMERA: String = "连接中 · 请在相机上确认"
+    public const val CONNECTING_PREVIEW: String = "正在连接普通预览"
+    public const val WAITING_FOR_VIDEO: String = "等待画面"
+    public const val LIVE: String = "已连接 · 视频模式"
+    public const val RECONNECTING: String = "正在重连…"
+    public const val COULD_NOT_CONNECT: String = "无法连接"
+    public const val COULD_NOT_CONNECT_PREVIEW: String = "无法连接预览"
+    public const val COULD_NOT_RESTORE: String = "无法恢复预览。点「重连」重试。"
+    public const val SHARED_NETWORK_LOST: String = "共享网络不可用。请重新加入该网络，然后重连这台相机。"
     public const val NOT_FOUND: String =
-        "Could not find this camera on the shared Wi-Fi. Check that both devices use the same network and that client isolation is off, then tap Reconnect."
+        "在共享 Wi-Fi 上找不到这台相机。请确认两台设备在同一网络、且已关闭客户端隔离，然后点「重连」。"
     public const val UNAVAILABLE_ADDRESS: String =
-        "Camera discovery returned an unavailable address. Tap Reconnect to search again."
+        "相机发现返回了不可用的地址。点「重连」重新搜索。"
     public const val UNSUPPORTED_SUBNET: String =
-        "Automatic discovery needs a shared IPv4 network with at most 1,022 device addresses."
-    public const val DUPLICATE: String = "This camera is already in Multiview."
-    public const val VERIFIED_WITHOUT_PREVIEW: String = "Wi-Fi join verified · Preview not supported yet"
-    public const val NOT_QUALIFIED: String = "Multiview preview is not available for this camera model yet."
-    public const val JOIN_NETWORK_FIRST: String = "Join the shared Wi-Fi network on this device first."
-    public const val NOT_NEARBY: String = "Camera is not nearby. Check that it is powered on."
-    public const val CHECK_NETWORK: String = "Check the network name and password."
-    public const val CLEANUP_NOT_SAVED: String = "Could not save camera Wi-Fi cleanup. Try again."
+        "自动发现需要共享 IPv4 网络，且设备地址不超过 1,022 个。"
+    public const val DUPLICATE: String = "这台相机已在多机位中。"
+    public const val VERIFIED_WITHOUT_PREVIEW: String = "Wi-Fi 已加入 · 尚不支持预览"
+    public const val NOT_QUALIFIED: String = "该机型暂不支持多机位预览。"
+    public const val JOIN_NETWORK_FIRST: String = "请先在本机加入共享 Wi-Fi 网络。"
+    public const val NOT_NEARBY: String = "附近没有找到相机，请确认已开机。"
+    public const val CHECK_NETWORK: String = "请检查网络名称与密码。"
+    public const val CLEANUP_NOT_SAVED: String = "相机 Wi-Fi 清理记录未能保存，请重试。"
     public const val SCAN_CLEANUP_FAILED: String =
-        "Camera Wi-Fi could not be restored. Keep it powered on and close Multiview to retry."
+        "相机 Wi-Fi 未能恢复。请保持相机开机并关闭多机位后重试。"
     public const val CLOSE_CLEANUP_FAILED: String =
-        "Some cameras could not return to their own Wi-Fi. Keep them powered on and close Multiview again to retry."
+        "部分相机未能切回自身 Wi-Fi。请保持开机，再次关闭多机位以重试。"
 
-    public const val RECONNECT_LAST: String = "Reconnect last cameras"
+    public const val RECONNECT_LAST: String = "重连上次的相机"
 
     /** Reconnect last cameras' value: how many remembered cameras it would open now. */
     public fun lastCamerasFound(count: Int): String = if (count == 1) "1 camera found" else "$count cameras found"
 
     /** The search line while the stage looks for a member on the shared network. */
-    public fun finding(attempt: Int, of: Int): String = "Finding camera on Wi-Fi · $attempt of $of"
+    public fun finding(attempt: Int, of: Int): String = "正在 Wi-Fi 上查找相机 · 第 $attempt 次，共 $of 次"
 
     /**
      * The Add camera list's footer: cameras the app moves onto [network] (approved on the camera where
@@ -318,12 +318,12 @@ public object MultiviewCopy {
         }
 
     /** A listed camera that joins without its picture. */
-    public const val PREVIEW_UNAVAILABLE: String = "Try experimental shared Wi-Fi · Preview unavailable"
-    public const val RECONNECT_BEFORE_SETTINGS: String = "Reconnect this camera before changing settings."
-    public const val WAITING_FOR_CONTROLS: String = "Waiting for camera controls\u2026"
-    public const val CONTROLS_UNAVAILABLE: String = "Controls unavailable"
-    public const val LOCKED_WHILE_RECORDING: String = "Locked while recording"
-    public const val CAMERA_SETTINGS: String = "Camera settings"
+    public const val PREVIEW_UNAVAILABLE: String = "试试实验性共享 Wi-Fi · 预览不可用"
+    public const val RECONNECT_BEFORE_SETTINGS: String = "修改设置前请先重连这台相机。"
+    public const val WAITING_FOR_CONTROLS: String = "等待相机控件…"
+    public const val CONTROLS_UNAVAILABLE: String = "控件不可用"
+    public const val LOCKED_WHILE_RECORDING: String = "录制中已锁定"
+    public const val CAMERA_SETTINGS: String = "相机设置"
 }
 
 /** Why a coordinator step failed, with its operator copy. Swift twin: `MultiviewStageFailure`. */

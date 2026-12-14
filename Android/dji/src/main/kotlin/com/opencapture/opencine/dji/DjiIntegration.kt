@@ -69,12 +69,12 @@ interface DjiConnectPort {
 /** DJI connection failures with the session's own copy (Swift: the app's typed errors). */
 object DjiFailures {
     /** Frame Tap or a running DJI Mimo holds the camera and blocks pairing and the video link. */
-    const val DJI_APPS_TIP = "Turn off DJI Frame Tap and force quit DJI Mimo on every phone near the camera."
-    const val HOTSPOT_OFF = "The camera could not find this phone’s hotspot. Turn on the Wi-Fi hotspot, then try again."
+    const val DJI_APPS_TIP = "请关闭相机附近每台手机上的 DJI Frame Tap，并强制退出 DJI Mimo。"
+    const val HOTSPOT_OFF = "相机找不到本机的热点。请打开 Wi-Fi 热点后重试。"
 
     private fun failure(reason: ConnectionFailure.Reason, code: String, message: String, phase: CorePhase?) =
         ConnectionFailure(
-            reason, phase, "Couldn’t connect over Camera Wi-Fi", message, listOf(RecoveryAction.Retry),
+            reason, phase, "无法通过相机 Wi-Fi 连接", message, listOf(RecoveryAction.Retry),
             "${DjiCameraSessionAdapter.INTEGRATION.rawValue}.$code",
         )
 
@@ -89,10 +89,10 @@ object DjiFailures {
         val tip = "pairing timed out" in lower || "never answered the datalink handshake" in lower
         val sentence =
             when {
-                "never answered the datalink handshake" in lower -> "The camera never answered the video link."
+                "never answered the datalink handshake" in lower -> "相机始终没有响应图传链路。"
                 "timed out" in lower || "timeout" in lower ->
-                    "The camera didn't respond in time. Check Bluetooth and try again."
-                "disconnected" in lower -> "The camera ended the connection. Try again."
+                    "相机没有及时响应。请检查蓝牙后重试。"
+                "disconnected" in lower -> "相机断开了连接，请重试。"
                 else -> trimmed.replaceFirstChar { it.uppercase() }.let { if (it.endsWith(".")) it else "$it." }
             }
         return if (tip) "$sentence $DJI_APPS_TIP" else sentence

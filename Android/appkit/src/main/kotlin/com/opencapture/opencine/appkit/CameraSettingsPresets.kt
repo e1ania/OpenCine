@@ -21,12 +21,12 @@ import com.opencapture.opencine.core.UnavailableReason
 
 /** Operator copy for exposure and white balance presets. Swift twin: `CameraSettingsPresetCopy`. */
 public object CameraSettingsPresetCopy {
-    public const val TITLE: String = "Camera presets"
+    public const val TITLE: String = "相机预设"
     public const val HELP: String =
-        "Save this camera's exposure and white balance, then recall them later. A recall sets only what the connected camera offers."
-    public const val CONNECT_FIRST: String = "Connect a camera to save or recall its presets."
-    public const val NOTHING_TO_SAVE: String = "This camera reports no exposure or white balance it can set right now."
-    public const val EMPTY: String = "No presets saved for this camera model yet."
+        "保存这台相机的曝光与白平衡，之后可随时调回。调回时只会设置已连接相机支持的项。"
+    public const val CONNECT_FIRST: String = "连接相机后才能保存或调回其预设。"
+    public const val NOTHING_TO_SAVE: String = "这台相机当前没有可设置的曝光或白平衡项。"
+    public const val EMPTY: String = "该机型还没有保存的预设。"
 
     public fun title(key: SettingKey): String = when (key) {
         SettingKey.ISO -> "ISO"

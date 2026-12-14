@@ -13,44 +13,44 @@ import kotlin.math.roundToInt
  */
 object MonitorReferenceCopy {
     // Tray chip and inspector.
-    const val TITLE = "Reference"
-    const val CHIP_LABEL = "REF"
-    const val SAVED_REFERENCE = "Saved reference"
-    const val NO_REFERENCE = "No reference saved"
-    const val NO_REFERENCE_HINT = "Save a live frame or use a paused clip frame from Playback."
-    const val SAVE_LIVE_FRAME = "Save live frame"
-    const val REPLACE_REFERENCE = "Replace reference"
-    const val SHOW_REFERENCE = "Show reference"
-    const val MODE = "Mode"
-    const val BLEND = "Blend"
-    const val SPLIT = "Split"
+    const val TITLE = "参考帧"
+    const val CHIP_LABEL = "参考"
+    const val SAVED_REFERENCE = "已保存的参考帧"
+    const val NO_REFERENCE = "尚未保存参考帧"
+    const val NO_REFERENCE_HINT = "可保存一张实时画面，或使用回放中暂停的一帧。"
+    const val SAVE_LIVE_FRAME = "保存实时画面"
+    const val REPLACE_REFERENCE = "替换参考帧"
+    const val SHOW_REFERENCE = "显示参考帧"
+    const val MODE = "模式"
+    const val BLEND = "叠加"
+    const val SPLIT = "分屏"
     /** The A/B mode: the reference and the live picture take turns (issue #466). */
-    const val BLINK = "Blink"
-    const val BLINK_INTERVAL = "Blink interval"
-    const val SIDE = "Reference side"
-    const val LEFT = "Left"
-    const val RIGHT = "Right"
-    const val OPACITY = "Opacity"
+    const val BLINK = "闪烁"
+    const val BLINK_INTERVAL = "闪烁间隔"
+    const val SIDE = "参考帧位置"
+    const val LEFT = "左"
+    const val RIGHT = "右"
+    const val OPACITY = "不透明度"
     const val FRAMING_DIFFERS =
-        "Reference framing differs. Match the source aspect and desqueeze, or replace the reference."
-    const val WAITING_FOR_PICTURE = "Waiting for live picture"
+        "参考帧的画幅不同。请匹配源画幅与解压变形比，或替换参考帧。"
+    const val WAITING_FOR_PICTURE = "等待实时画面"
 
     // Replacement confirmation and the failure notice, shared with the Playback action.
-    const val REPLACE_TITLE = "Replace reference?"
-    const val REPLACE_CONFIRM = "Replace"
-    const val CANCEL = "Cancel"
-    const val UNAVAILABLE_TITLE = "Reference unavailable"
-    const val UNAVAILABLE_LIVE = "Wait for a fresh live picture and try again."
-    const val UNAVAILABLE_PLAYBACK = "Wait for the paused frame and try again."
-    const val OK = "OK"
+    const val REPLACE_TITLE = "替换参考帧？"
+    const val REPLACE_CONFIRM = "替换"
+    const val CANCEL = "取消"
+    const val UNAVAILABLE_TITLE = "参考帧不可用"
+    const val UNAVAILABLE_LIVE = "请等待新的实时画面后重试。"
+    const val UNAVAILABLE_PLAYBACK = "请等待暂停帧就绪后重试。"
+    const val OK = "好"
 
     // The capture action's state, read after its label.
-    const val SAVING = "Saving reference"
-    const val SAVED = "Reference saved"
-    const val EMPTY = "No saved reference"
+    const val SAVING = "正在保存参考帧"
+    const val SAVED = "参考帧已保存"
+    const val EMPTY = "没有已保存的参考帧"
 
     // Split divider.
-    const val DIVIDER = "Reference divider"
+    const val DIVIDER = "参考分割线"
 
     /** The divider's value: the reference side's share of the picture, in whole percent. */
     fun dividerValue(fraction: Double): String {

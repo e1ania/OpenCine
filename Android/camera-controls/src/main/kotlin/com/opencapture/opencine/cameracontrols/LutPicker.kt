@@ -725,9 +725,9 @@ private fun LUTSplitDividerBar(boundary: Double, vertical: Boolean, onChange: (D
 
 /** The LUT split's divider copy. Swift twin: `MonitorLookSplitCopy`. */
 internal object MonitorLookSplitCopy {
-    const val DIVIDER: String = "Divider"
-    const val DIVIDER_HELP: String = "Where log ends and the LUT starts. Drag the line on the picture or set it here."
-    const val CENTER: String = "Center"
+    const val DIVIDER: String = "分割线"
+    const val DIVIDER_HELP: String = "Log 与 LUT 的分界位置。可在画面上拖动，也可在此设置。"
+    const val CENTER: String = "居中"
 }
 
 @Composable

@@ -135,9 +135,9 @@ object CameraCommands {
     const val GIMBAL_STICK_DEFAULT_SENSITIVITY = 4
 
     enum class VirtualJoystickCurve(val raw: String, val expo: Double, val label: String) {
-        LINEAR("linear", 1.0, "Linear"),
-        STANDARD("standard", GIMBAL_STICK_ANALOG_EXPO, "Standard"),
-        FINE("fine", 3.0, "Fine"),
+        LINEAR("linear", 1.0, "线性"),
+        STANDARD("standard", GIMBAL_STICK_ANALOG_EXPO, "标准"),
+        FINE("fine", 3.0, "精细"),
         ;
 
         companion object {
@@ -611,9 +611,9 @@ enum class FocusTrackMode(val raw: Int, val label: String) {
 enum class FocusOption(val chip: String) {
     SINGLE("AF-S"),
     CONTINUOUS_DEFAULT("AF-C"),
-    PRODUCT_SHOWCASE("Showcase"),
-    SUBJECT_LOCK("Lock"),
-    REGISTERED_PRIORITY("Priority"),
+    PRODUCT_SHOWCASE("展示"),
+    SUBJECT_LOCK("锁定"),
+    REGISTERED_PRIORITY("优先"),
     ;
 
     companion object {

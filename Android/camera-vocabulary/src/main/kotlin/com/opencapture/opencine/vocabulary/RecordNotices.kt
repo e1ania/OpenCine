@@ -11,40 +11,40 @@ public enum class RecordBlock(
     /** The sentence after "Not recording: ". */
     public val detail: String,
 ) {
-    NO_CARD("No card in the camera."),
-    CARD_ERROR("Card error. Check the card."),
-    CARD_UNFORMATTED("Format the card in the camera."),
-    CARD_WRITE_PROTECTED("The card is write-protected."),
-    CARD_FULL("The card is full."),
+    NO_CARD("相机内没有存储卡。"),
+    CARD_ERROR("存储卡错误，请检查。"),
+    CARD_UNFORMATTED("请在相机内格式化存储卡。"),
+    CARD_WRITE_PROTECTED("存储卡处于写保护。"),
+    CARD_FULL("存储卡已满。"),
 
     /** The chosen codec needs a faster card or a different card format. */
-    CODEC_NEEDS_FASTER_CARD("This codec needs a CFexpress or exFAT card."),
-    PHOTO_MODE("Switch the camera to video."),
-    LIVE_VIEW_ZOOMED("Exit zoom on the camera."),
+    CODEC_NEEDS_FASTER_CARD("该编码需要 CFexpress 或 exFAT 存储卡。"),
+    PHOTO_MODE("请把相机切到视频模式。"),
+    LIVE_VIEW_ZOOMED("请退出相机上的变焦。"),
 
     /** The camera is not taking remote control of recording now. */
-    REMOTE_NOT_ALLOWED("The camera does not allow remote recording now."),
+    REMOTE_NOT_ALLOWED("相机当前不允许远程录制。"),
 
     /** External-recorder sync waits with no card in the camera. */
-    WAITING_FOR_RECORDER("Waiting for the external recorder, and no card."),
+    WAITING_FOR_RECORDER("正在等待外录机，且没有存储卡。"),
 
     /** Log output over HDMI blocks card recording from a remote host. */
-    LOG_OUTPUT_ON("Turn off N-Log HDMI output on the camera."),
+    LOG_OUTPUT_ON("请关闭相机上的 N-Log HDMI 输出。"),
 
     /** 10-bit HDMI output at a heavy frame size blocks card recording. */
-    HDMI_OVERLOAD("10-bit HDMI output at this frame size blocks card recording."),
-    SEQUENCE_ERROR("The camera reported a sequence error."),
-    LENS_ERROR("Lens error. Check the lens."),
+    HDMI_OVERLOAD("该画幅下的 10-bit HDMI 输出会阻止机内录制。"),
+    SEQUENCE_ERROR("相机报告了序列错误。"),
+    LENS_ERROR("镜头错误，请检查镜头。"),
 
     /** Clips or images from the last take are still being written. */
-    STILL_WRITING("Still writing to the card."),
-    ALREADY_RECORDING("The camera is already recording."),
-    CAMERA_BUSY("Camera busy. Try again in a moment."),
-    LIVE_VIEW_OFF("Live view is off."),
+    STILL_WRITING("仍在写入存储卡。"),
+    ALREADY_RECORDING("相机已在录制中。"),
+    CAMERA_BUSY("相机忙，请稍后再试。"),
+    LIVE_VIEW_OFF("实时取景已关闭。"),
     NOT_ALLOWED_NOW("Not allowed in the camera's current mode."),
 
     /** The camera refused and gave no reason. */
-    REFUSED("The camera refused it."),
+    REFUSED("相机拒绝了该操作。"),
     ;
 
     /** The red notice for a start this reason blocked. */
@@ -68,8 +68,8 @@ public enum class RecordBlock(
 /** Why a running take stopped without the operator asking. Swift twin: `RecordInterruption`. */
 public enum class RecordInterruption(public val detail: String) {
     /** The card could not keep up with the recording's data rate. */
-    CARD_TOO_SLOW("The card is too slow."),
-    CAMERA_ERROR("The camera reported an error."),
+    CARD_TOO_SLOW("存储卡速度不足。"),
+    CAMERA_ERROR("相机报告了错误。"),
     ;
 
     /** The red notice for the interrupted take. */

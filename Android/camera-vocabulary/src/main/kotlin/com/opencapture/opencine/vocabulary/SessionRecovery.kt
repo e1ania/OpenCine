@@ -166,18 +166,18 @@ enum class SessionDropSuspect {
 
 /** Operator-facing recovery copy. Never names a sister app or another brand. */
 object SessionRecoveryCopy {
-    const val RETRY_CONNECTION = "Retry connection"
-    const val OPERATOR_MENU = "Operator menu"
-    const val HELD_FRAME_BADGE = "NO LINK"
+    const val RETRY_CONNECTION = "重试连接"
+    const val OPERATOR_MENU = "操作员菜单"
+    const val HELD_FRAME_BADGE = "无连接"
 
     /** [cameraRecording]: the camera is still rolling as far as the recovery knows (#429). */
     fun title(state: SessionRecoveryUi, cameraRecording: Boolean = false): String =
         when (state) {
             SessionRecoveryUi.Idle -> ""
-            is SessionRecoveryUi.Retrying -> if (cameraRecording) "Connection lost while recording" else "Reconnecting…"
-            is SessionRecoveryUi.WaitingForOperator -> "Camera disconnected"
-            is SessionRecoveryUi.PausedAfterDrops -> "Connection keeps dropping"
-            is SessionRecoveryUi.TakenOver -> "Camera taken over"
+            is SessionRecoveryUi.Retrying -> if (cameraRecording) "录制中连接断开" else "正在重连…"
+            is SessionRecoveryUi.WaitingForOperator -> "相机已断开"
+            is SessionRecoveryUi.PausedAfterDrops -> "连接反复中断"
+            is SessionRecoveryUi.TakenOver -> "相机被接管"
         }
 
     /**
@@ -191,15 +191,15 @@ object SessionRecoveryCopy {
         cameraRecording: Boolean = false,
     ): String {
         val name = deviceName.trim()
-        val camera = if (name.isEmpty()) "The camera" else name
+        val camera = if (name.isEmpty()) "相机" else name
         if (cameraRecording) {
             when (state) {
                 is SessionRecoveryUi.Retrying ->
-                    return "Camera still rolling. Reconnects when the take ends. The frame below is held, not live."
+                    return "相机仍在录制。本条拍完后会自动重连。下方画面是冻结帧，不是实时画面。"
                 // Never "turn the camera off and on": that would end the take.
                 is SessionRecoveryUi.WaitingForOperator -> {
-                    val tries = if (state.attemptsMade == 1) "1 try" else "${state.attemptsMade} tries"
-                    return "$camera didn't come back after $tries and may still be recording. Tap Retry when it is back in range. The frame below is held, not live."
+                    val tries = if (state.attemptsMade == 1) "1 次尝试" else "${state.attemptsMade} 次尝试"
+                    return "$camera 经过 $tries 仍未回连，可能仍在录制。等它回到范围内后点「重试」。下方画面是冻结帧，不是实时画面。"
                 }
                 else -> Unit
             }
@@ -209,22 +209,22 @@ object SessionRecoveryCopy {
             // The episode ends on its time budget, usually before maxAttempts: "attempt 1 of 8"
             // followed by "after 3 tries" read as two machines (hardware pass 5.1).
             is SessionRecoveryUi.Retrying ->
-                "$camera dropped off. Holding the last frame, attempt ${state.attempt}. " +
-                    "Reconnecting for up to ${SessionRecoveryPolicy.AUTOMATIC_RECOVERY_BUDGET_MS / 60_000} minutes."
+                "$camera 已断开。正在保留最后一帧，第 ${state.attempt} 次尝试，" +
+                    "最多重连 ${SessionRecoveryPolicy.AUTOMATIC_RECOVERY_BUDGET_MS / 60_000} 分钟。"
             is SessionRecoveryUi.WaitingForOperator -> {
-                val tries = if (state.attemptsMade == 1) "1 try" else "${state.attemptsMade} tries"
-                "$camera didn't come back after $tries. Turn the camera off and on, then tap Retry. The frame below is held, not live."
+                val tries = if (state.attemptsMade == 1) "1 次尝试" else "${state.attemptsMade} 次尝试"
+                "$camera 经过 $tries 仍未回连。请把相机重新开关机，然后点「重试」。下方画面是冻结帧，不是实时画面。"
             }
             is SessionRecoveryUi.PausedAfterDrops ->
                 when (dropSuspect) {
                     null ->
-                        "$camera reconnected but dropped ${state.drops} times in quick succession. Automatic retries are paused to protect the camera. The frame below is held, not live."
+                        "$camera 已重新连接，但短时间内连续中断 ${state.drops} 次。为保护相机，已暂停自动重连。下方画面是冻结帧，不是实时画面。"
                     SessionDropSuspect.OTHER_DEVICE_SCANNING ->
-                        "$camera reconnected but dropped ${state.drops} times in quick succession. Automatic retries are paused to protect the camera, since another device may be scanning for cameras. The frame below is held, not live."
+                        "$camera 已重新连接，但短时间内连续中断 ${state.drops} 次。可能有其他设备正在搜索相机，为保护相机已暂停自动重连。下方画面是冻结帧，不是实时画面。"
                 }
             is SessionRecoveryUi.TakenOver -> {
-                val other = state.holder?.trim()?.takeIf(String::isNotEmpty) ?: "Another device"
-                "$other connected to ${name.ifEmpty { "the camera" }}, so this device stopped reconnecting. Retry takes the camera back. The frame below is held, not live."
+                val other = state.holder?.trim()?.takeIf(String::isNotEmpty) ?: "另一台设备"
+                "$other 已连接到 ${name.ifEmpty { "相机" }}，因此本机停止重连。点「重试」可把相机抢回。下方画面是冻结帧，不是实时画面。"
             }
         }
     }
@@ -233,7 +233,7 @@ object SessionRecoveryCopy {
      * The in-app notice after the monitor closed or the app returned while the camera was still
      * recording (#429): leaving never stops a take, so the operator is told it runs on.
      */
-    fun stillRecordingNotice(deviceName: String): String = "${deviceName.trim().ifEmpty { "The camera" }} is still recording."
+    fun stillRecordingNotice(deviceName: String): String = "${deviceName.trim().ifEmpty { "相机" }} 仍在录制。"
 }
 
 /** A handshake/status packet cannot dismiss the held-frame warning. */

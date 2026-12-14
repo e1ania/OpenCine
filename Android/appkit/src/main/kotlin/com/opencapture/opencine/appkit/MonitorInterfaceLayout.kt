@@ -112,18 +112,18 @@ public class MonitorInterfaceLayoutStore(private val storage: SharedPreferences,
 
 /** Settings copy for the readouts and layout card. Swift twin: `MonitorInterfaceLayoutCopy`. */
 public object MonitorInterfaceLayoutCopy {
-    public const val TITLE: String = "Readouts and Layout"
-    public const val SIZE: String = "Camera Values Size"
-    public const val SIZE_HELP: String = "Scales the camera values along the bottom, 70 to 160%. The record button keeps its size."
-    public const val SMALLER: String = "Smaller"
-    public const val LARGER: String = "Larger"
-    public const val VIDEO_TILES: String = "Video readouts"
-    public const val PHOTO_TILES: String = "Photo readouts"
-    public const val TILES_HELP: String = "Hidden readouts leave the capture strip; the camera keeps its settings."
-    public const val RESET_POSITIONS: String = "Reset On-Screen Tool Positions"
+    public const val TITLE: String = "读数与布局"
+    public const val SIZE: String = "相机参数大小"
+    public const val SIZE_HELP: String = "调整底部相机参数的字号，70% 至 160%。录制按钮大小不变。"
+    public const val SMALLER: String = "更小"
+    public const val LARGER: String = "更大"
+    public const val VIDEO_TILES: String = "视频读数"
+    public const val PHOTO_TILES: String = "照片读数"
+    public const val TILES_HELP: String = "隐藏的读数会从拍摄条中移除；相机设置本身不变。"
+    public const val RESET_POSITIONS: String = "重置屏上工具位置"
     public const val RESET_POSITIONS_HELP: String =
-        "Puts the scopes, meters and false color key back where they start, in both orientations."
-    public const val POSITIONS_RESET: String = "Tool positions reset."
+        "把示波器、测光表和伪色按钮恢复到初始位置，横竖屏均生效。"
+    public const val POSITIONS_RESET: String = "工具位置已重置。"
     public fun sizeLabel(percent: Int): String = "$percent%"
 }
 

@@ -22,25 +22,25 @@ public object GyroCopy {
     // Pill
 
     /** The pill's label while gyro is armed between takes. */
-    public const val pillArmed: String = "GYRO ARMED"
+    public const val pillArmed: String = "陀螺 就绪"
 
     /** The pill's label while a take is recording. */
-    public const val pillRecording: String = "GYRO REC"
+    public const val pillRecording: String = "陀螺 录制中"
 
     /** The pill's label while a finished take is still being written. */
-    public const val pillSaving: String = "GYRO SAVING"
+    public const val pillSaving: String = "陀螺 保存中"
 
     /** The pill's label while the open take has sensor gaps. */
-    public const val pillGaps: String = "GYRO GAPS"
+    public const val pillGaps: String = "陀螺 数据缺口"
 
     /** The pill's label when logging failed; tap opens the logs. */
-    public const val pillError: String = "GYRO ERROR"
+    public const val pillError: String = "陀螺 出错"
 
     /** The pill's label while gyro waits for the camera. */
-    public const val pillOffline: String = "GYRO OFFLINE"
+    public const val pillOffline: String = "陀螺 离线"
 
     /** The pill's label when the mount moved during the open take. */
-    public const val pillMountMoved: String = "MOUNT MOVED"
+    public const val pillMountMoved: String = "支架移动"
 
     /** The pill's visible label; empty for [GyroPillKind.HIDDEN], which renders nothing. */
     public fun pill(kind: GyroPillKind): String = when (kind) {
@@ -72,40 +72,40 @@ public object GyroCopy {
     // Arming sheet
 
     /** The arming sheet's title. */
-    public const val ibisTitle: String = "Turn off IBIS for Gyroflow"
+    public const val ibisTitle: String = "关闭 IBIS 以便使用 Gyroflow"
 
     /** Why the camera's own stabilization has to be off. */
     public const val ibisReason: String =
-        "Gyroflow can't correct footage the camera already stabilized."
+        "Gyroflow 无法校正相机已经防抖过的画面。"
 
     /** The lens-side stabilization hint. */
-    public const val ibisLens: String = "Also switch off VR on the lens."
+    public const val ibisLens: String = "同时关闭镜头上的 VR。"
 
     /** The arming sheet's confirm button. */
-    public const val ibisTurnOff: String = "Turn off IBIS"
+    public const val ibisTurnOff: String = "关闭 IBIS"
 
     /** The arming sheet's keep-stabilization button. */
-    public const val ibisKeep: String = "Keep it on"
+    public const val ibisKeep: String = "保持开启"
 
     // Calibration
 
     /** The overline above the intro, complete and invalidated mount screens. */
-    public const val phoneMount: String = "Phone mount"
+    public const val phoneMount: String = "手机支架"
 
     /** The calibration screen's title. */
-    public const val calibrateTitle: String = "Calibrate your phone mount"
+    public const val calibrateTitle: String = "校准手机支架"
 
     /** How long calibration takes and what to do with the phone. */
-    public const val calibrateBody: String = "About 20 seconds. Keep the phone clamped to the camera."
+    public const val calibrateBody: String = "约需 20 秒。请让手机保持夹在相机上。"
 
     /** The calibration screen's start button. */
-    public const val getStarted: String = "Get started"
+    public const val getStarted: String = "开始"
 
     /** The calibration screen's saved-calibration button. */
-    public const val useLastCalibration: String = "Use last calibration"
+    public const val useLastCalibration: String = "使用上次校准"
 
     /** The shared cancel button. */
-    public const val cancel: String = "Cancel"
+    public const val cancel: String = "取消"
 
     /** The instruction for ring step [step]: 0 level, 1 tilt up, 2 tilt and lean. */
     public fun step(step: Int): String = when (step) {
@@ -118,7 +118,7 @@ public object GyroCopy {
     public fun stepCounter(n: Int): String = "Step " + n + " of 3"
 
     /** The hint under the filling ring. */
-    public const val holdHint: String = "Hold still while the ring fills"
+    public const val holdHint: String = "保持不动，等待圆环走满"
 
     /** Why the ring cannot accept a reading on the current step. */
     public fun block(reason: GyroCalibrationBlock): String = when (reason) {
@@ -129,7 +129,7 @@ public object GyroCopy {
     }
 
     /** Why the ring did not line up, on the retry screen. */
-    public const val retry: String = "That didn't line up. Let's try once more."
+    public const val retry: String = "没对准，再来一次。"
 
     /** Why an in-progress ring calibration was discarded. */
     public fun invalidation(reason: GyroCalibrationInvalidation): String = when (reason) {
@@ -141,13 +141,13 @@ public object GyroCopy {
     }
 
     /** The completion screen's title. */
-    public const val completeTitle: String = "Calibration complete"
+    public const val completeTitle: String = "校准完成"
 
     /** The completion screen's body. */
-    public const val completeBody: String = "Your gyro data now lines up with this camera."
+    public const val completeBody: String = "陀螺数据已与这台相机对齐。"
 
     /** The completion screen's button. */
-    public const val done: String = "Done"
+    public const val done: String = "完成"
 
     /** The ring's hold progress, for example "Holding, 40 percent". */
     public fun holdProgressA11y(percent: Int): String = "Holding, " + percent + " percent"
@@ -158,43 +158,43 @@ public object GyroCopy {
     // Drift
 
     /** The drift popup's title. */
-    public const val driftTitle: String = "Your phone mount moved during that take."
+    public const val driftTitle: String = "该次拍摄中支架发生了移动。"
 
     /** The drift popup's question. */
-    public const val driftQuestion: String = "Recalibrate now?"
+    public const val driftQuestion: String = "现在重新校准？"
 
     /** The drift popup's confirm button. */
-    public const val recalibrate: String = "Recalibrate"
+    public const val recalibrate: String = "重新校准"
 
     /** The drift popup's dismiss button. */
-    public const val notNow: String = "Not now"
+    public const val notNow: String = "稍后"
 
     // Logs
 
     /** The gyro logs screen's title. */
-    public const val logsTitle: String = "Gyro logs"
+    public const val logsTitle: String = "陀螺日志"
 
     /** What to do with a shared log. */
     public const val tip: String =
-        "Share a log to your computer, open it in Gyroflow with the clip, then pick your lens."
+        "把日志传到电脑，与片段一起用 Gyroflow 打开，再选择你的镜头。"
 
     /** The VoiceOver and TalkBack label of the tip's close button. */
-    public const val dismissTip: String = "Dismiss tip"
+    public const val dismissTip: String = "关闭提示"
 
     /** The Today section title. */
-    public const val today: String = "Today"
+    public const val today: String = "今天"
 
     /** The Yesterday section title. */
-    public const val yesterday: String = "Yesterday"
+    public const val yesterday: String = "昨天"
 
     /** The selection mode's button. */
-    public const val select: String = "Select"
+    public const val select: String = "选择"
 
     /** The selection button, for example "Share (2)". */
     public fun shareCount(n: Int): String = "Share (" + n + ")"
 
     /** One row's share button. */
-    public const val shareLog: String = "Share log"
+    public const val shareLog: String = "分享日志"
 
     /** The separator between the parts of a row or take subtitle (U+00B7 with spaces). */
     public const val separator: String = " · "
@@ -217,40 +217,40 @@ public object GyroCopy {
     }
 
     /** The delete confirmation's title. */
-    public const val deleteTitle: String = "Delete this log?"
+    public const val deleteTitle: String = "删除这条日志？"
 
     /** The delete confirmation's button. */
-    public const val delete: String = "Delete"
+    public const val delete: String = "删除"
 
     /** The empty logs screen's title. */
-    public const val emptyTitle: String = "No logs yet"
+    public const val emptyTitle: String = "还没有日志"
 
     /** The empty logs screen's body. */
     public const val emptyBody: String =
-        "Turn on Gyro, then hit record. Each take saves a log you can open in Gyroflow."
+        "打开陀螺仪后开始录制。每次拍摄都会保存一份可在 Gyroflow 中打开的日志。"
 
     /** The empty logs screen's button. */
-    public const val turnOnGyro: String = "Turn on Gyro"
+    public const val turnOnGyro: String = "打开陀螺仪"
 
     /** A take row's calibration badge when a verified mount is stored. */
-    public const val calibratedMount: String = "calibrated mount"
+    public const val calibratedMount: String = "已校准支架"
 
     /** A take row's calibration badge when no verified mount is stored. */
-    public const val notCalibrated: String = "not calibrated"
+    public const val notCalibrated: String = "未校准"
 
     // Take details
 
     /** The Details section's title. */
-    public const val details: String = "Details"
+    public const val details: String = "详情"
 
     /** The start offset row's label. */
-    public const val startsLabel: String = "Starts"
+    public const val startsLabel: String = "起始"
 
     /** The smoothness row's label. */
-    public const val smoothnessLabel: String = "Smoothness"
+    public const val smoothnessLabel: String = "平滑度"
 
     /** The sample rate row's label. */
-    public const val sampleRateLabel: String = "Sample rate"
+    public const val sampleRateLabel: String = "采样率"
 
     /** How far the log starts before (positive) or after (negative) REC, to two decimals. */
     public fun startOffset(seconds: Double): String {
@@ -301,5 +301,5 @@ public object GyroCopy {
     // Settings
 
     /** The gyro settings row that opens calibration. */
-    public const val settingsCalibrate: String = "Calibrate phone mount"
+    public const val settingsCalibrate: String = "校准手机支架"
 }

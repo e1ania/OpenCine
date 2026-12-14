@@ -11,31 +11,31 @@ public enum class ControlRefusal(
     public val detail: String,
 ) {
     /** The camera was busy (autofocus, a capture or a card write). Trying again can work. */
-    CAMERA_BUSY("Camera busy. Try again in a moment."),
+    CAMERA_BUSY("相机忙，请稍后再试。"),
 
     /** The camera's current mode or state does not allow the change. */
-    NOT_ALLOWED_NOW("Not allowed in the camera's current mode."),
+    NOT_ALLOWED_NOW("相机当前模式下不允许此操作。"),
 
     /** The body's own control lock holds this setting, as its readback says. */
-    CONTROL_LOCKED("Locked on the camera (Control lock)."),
+    CONTROL_LOCKED("相机上已锁定（控制锁定）。"),
 
     /** The camera does not accept the requested value. */
-    VALUE_NOT_ACCEPTED("The camera does not accept that value."),
+    VALUE_NOT_ACCEPTED("相机不接受该数值。"),
 
     /** The camera does not support this setting. */
-    NOT_SUPPORTED("Not supported by this camera."),
+    NOT_SUPPORTED("这台相机不支持。"),
 
     /** The camera answered, but its readback kept the old value. */
-    NOT_APPLIED("The camera did not apply the change."),
+    NOT_APPLIED("相机没有应用该改动。"),
 
     /** A dial on the body owns this value until the camera hands control to the app. */
-    SET_ON_CAMERA_DIAL("Set on the camera dial."),
+    SET_ON_CAMERA_DIAL("需在相机拨盘上设置。"),
 
     /** A refusal the camera gave no reason for. */
-    REFUSED("The camera refused the change."),
+    REFUSED("相机拒绝了该改动。"),
     ;
 
-    /** The one-line notice for a change to [setting], for example "ISO: Camera busy. Try again in a moment." */
+    /** The one-line notice for a change to [setting], for example "ISO: 相机忙，请稍后再试。" */
     public fun notice(setting: String): String = "$setting: $detail"
 
     /**
@@ -51,27 +51,27 @@ public enum class ControlRefusal(
  */
 public enum class ControlUnavailability(public val detail: String) {
     /** The camera has not reported this setting. */
-    NOT_REPORTED("Not reported by the camera."),
+    NOT_REPORTED("相机未上报该项。"),
 
     /** The camera sets this value itself in its current mode (an automatic program or Auto ISO). */
-    CAMERA_CONTROLLED("Controlled by the camera in this mode."),
+    CAMERA_CONTROLLED("该模式下由相机控制。"),
 
     /** The setting can be read but not changed in the camera's current mode. */
-    READ_ONLY_IN_MODE("Read-only in the camera's current mode."),
+    READ_ONLY_IN_MODE("相机当前模式下只读。"),
 
     /** A dial on the body owns this value. */
-    SET_ON_CAMERA_DIAL("Set on the camera dial."),
+    SET_ON_CAMERA_DIAL("需在相机拨盘上设置。"),
 
     /** The camera does not allow this change while it records. */
-    LOCKED_WHILE_RECORDING("Locked while recording."),
+    LOCKED_WHILE_RECORDING("录制中已锁定。"),
 
     /**
      * The camera takes the change but it does nothing in the current mode (exposure compensation
      * in M with manual ISO).
      */
-    NO_EFFECT_IN_MODE("No effect in the camera's current mode."),
+    NO_EFFECT_IN_MODE("相机当前模式下无效。"),
     ;
 
-    /** The one-line notice for [setting], for example "Mode: Set on the camera dial." */
+    /** The one-line notice for [setting], for example "Mode: 需在相机拨盘上设置。" */
     public fun notice(setting: String): String = "$setting: $detail"
 }

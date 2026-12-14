@@ -53,23 +53,23 @@ public object MonitorSetupPartKeys {
 
 /** Operator copy for monitor presets. Swift twin: `MonitorSetupPresetCopy`. */
 public object MonitorSetupPresetCopy {
-    public const val TITLE: String = "Monitor Presets"
+    public const val TITLE: String = "监看预设"
     public const val HELP: String =
-        "Save this monitor's setup: view assists, LUT, guides, scopes and peaking, layouts, tool bar and panel places. Applying a preset never changes the camera or its recording format."
-    public const val SAVE_NEW: String = "Save New Preset"
-    public const val SAVE_OVER: String = "Save to Preset"
-    public const val RENAME: String = "Rename"
-    public const val DELETE: String = "Delete"
-    public const val APPLY: String = "Apply"
-    public const val EMPTY: String = "No monitor presets yet. Save one to switch the whole setup in one tap."
-    public const val ROW_HELP: String = "Tap to apply. Touch and hold to save over, rename or delete."
+        "保存这套监看配置：辅助视图、LUT、构图线、示波器与峰值、布局、工具栏和面板位置。应用预设不会改变相机及其录制格式。"
+    public const val SAVE_NEW: String = "保存为新预设"
+    public const val SAVE_OVER: String = "保存到预设"
+    public const val RENAME: String = "重命名"
+    public const val DELETE: String = "删除"
+    public const val APPLY: String = "应用"
+    public const val EMPTY: String = "还没有监看预设。保存一个即可一键切换整套配置。"
+    public const val ROW_HELP: String = "点按应用。长按可覆盖保存、重命名或删除。"
     public const val NAME_LIMIT: Int = 40
 
-    public fun suggestedName(number: Int): String = "Preset $number"
-    public fun applied(name: String): String = "Applied $name."
-    public fun saved(name: String): String = "Saved $name."
+    public fun suggestedName(number: Int): String = "预设 $number"
+    public fun applied(name: String): String = "已应用 $name。"
+    public fun saved(name: String): String = "已保存 $name。"
     public fun deleteMessage(name: String): String =
-        "$name is removed from this device. The monitor and the camera are unchanged."
+        "已从本机移除 $name。监看与相机均未改动。"
 
     /** One line naming what a preset holds, from its parts' labels: "LUT · PEAK · WAVE". */
     public fun summary(labels: List<String>): String =

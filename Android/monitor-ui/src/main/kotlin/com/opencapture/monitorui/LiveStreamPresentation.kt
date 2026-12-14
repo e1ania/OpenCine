@@ -130,43 +130,43 @@ enum class LiveStreamWarning { HOT, LOW_BATTERY }
 
 /** Every string the live stream surface shows or speaks (contract copy, word for word). */
 object LiveStreamCopy {
-    const val CARD_TITLE = "Live stream"
-    const val SERVICE = "Service"
-    const val SERVER = "Server"
+    const val CARD_TITLE = "直播推流"
+    const val SERVICE = "平台"
+    const val SERVER = "服务器"
     const val SERVER_PLACEHOLDER = "rtmps://"
     const val SERVER_PLACEHOLDER_PLAIN = "rtmps:// or rtmp://"
-    const val STREAM_KEY = "Stream key"
-    const val KEY_PLACEHOLDER = "Paste stream key"
-    const val PASTE = "Paste"
-    const val SAVE = "Save"
-    const val SAVED = "Saved"
-    const val REMOVE = "Remove"
-    const val QUALITY = "Quality"
-    const val SHOW_ON_MONITOR = "Go live button on the monitor"
+    const val STREAM_KEY = "推流密钥"
+    const val KEY_PLACEHOLDER = "粘贴推流密钥"
+    const val PASTE = "粘贴"
+    const val SAVE = "保存"
+    const val SAVED = "已保存"
+    const val REMOVE = "移除"
+    const val QUALITY = "画质"
+    const val SHOW_ON_MONITOR = "在监看界面显示「开始直播」按钮"
     /** The start confirmation's second paragraph for a plain rtmp:// server. */
-    const val PLAIN_WARNING = "Not encrypted: the stream and its key travel in the clear."
+    const val PLAIN_WARNING = "未加密：画面与密钥都以明文传输。"
 
     /** The card's note under a plain rtmp:// server. */
-    const val PLAIN_SERVER_WARNING = "Not encrypted. rtmp:// sends the picture and the stream key in the clear, " +
-        "so anyone on the network path can read the key. Use rtmps:// when the service offers it."
-    const val KEY_UNAVAILABLE = "Unlock this phone to read the saved key."
-    const val LOCKED_WHILE_LIVE = "Settings are locked while a stream runs."
+    const val PLAIN_SERVER_WARNING = "未加密。rtmp:// 会把画面和推流密钥明文发出，" +
+        "网络路径上的任何人都能读到密钥。服务商支持时请改用 rtmps://。"
+    const val KEY_UNAVAILABLE = "解锁手机后才能读取已保存的密钥。"
+    const val LOCKED_WHILE_LIVE = "直播进行中，设置已锁定。"
 
-    const val REMOVE_TITLE = "Remove the stream key?"
+    const val REMOVE_TITLE = "移除推流密钥？"
     fun removeMessage(service: String) =
-        "The key for $service is deleted from this phone. You can paste it again later."
-    const val CANCEL = "Cancel"
+        "已从本机删除 $service 的密钥，之后可以重新粘贴。"
+    const val CANCEL = "取消"
 
-    const val GO_LIVE = "Go live"
-    const val CONNECTING = "Connecting"
-    const val RECONNECTING = "Reconnecting"
-    const val GO_LIVE_UNAVAILABLE = "Go live, unavailable"
-    fun goLiveHint(service: String) = "Starts streaming to $service"
-    const val ENDS_THE_STREAM = "Ends the stream"
-    fun connectingLabel(service: String) = "Connecting to $service"
-    fun liveTitle(elapsedSeconds: Int) = "LIVE ${elapsed(elapsedSeconds)}"
-    fun liveLabel(elapsedSeconds: Int) = "Live for ${spokenElapsed(elapsedSeconds)}"
-    fun reconnectingLabel(attempt: Int) = "Reconnecting, attempt $attempt"
+    const val GO_LIVE = "开始直播"
+    const val CONNECTING = "连接中"
+    const val RECONNECTING = "正在重连"
+    const val GO_LIVE_UNAVAILABLE = "开始直播（不可用）"
+    fun goLiveHint(service: String) = "开始向 $service 推流"
+    const val ENDS_THE_STREAM = "结束直播"
+    fun connectingLabel(service: String) = "正在连接 $service"
+    fun liveTitle(elapsedSeconds: Int) = "直播中 ${elapsed(elapsedSeconds)}"
+    fun liveLabel(elapsedSeconds: Int) = "已直播 ${spokenElapsed(elapsedSeconds)}"
+    fun reconnectingLabel(attempt: Int) = "正在重连，第 $attempt 次"
 
     /** The root Live pill's accessibility label. */
     fun pillLabel(pill: LiveStreamPillState): String = when (val phase = pill.phase) {
@@ -183,9 +183,9 @@ object LiveStreamCopy {
     }
 
     /** The root Live pill's Stop button label. */
-    fun pillStopLabel(service: String) = "Stop the stream to $service"
+    fun pillStopLabel(service: String) = "停止向 $service 的推流"
 
-    fun startTitle(service: String) = "Go live on $service?"
+    fun startTitle(service: String) = "在 $service 上开始直播？"
     /** The start confirmation for [quality]: the camera's own picture is described as it goes out. */
     fun startMessage(quality: LiveStreamQuality?, plain: Boolean): String {
         if (quality?.kind != LiveStreamQualityKind.CAMERA) return startMessage(quality(quality), plain)
@@ -199,16 +199,16 @@ object LiveStreamCopy {
             "Camera recording is separate."
         return if (plain) "$first\n\n$PLAIN_WARNING" else first
     }
-    const val STOP_TITLE = "End the stream?"
-    const val STOP_MESSAGE = "Viewers see the stream end. Camera recording is not affected."
-    const val END_STREAM = "End stream"
-    const val KEEP_STREAMING = "Keep streaming"
+    const val STOP_TITLE = "结束直播？"
+    const val STOP_MESSAGE = "观众会看到直播结束。相机录制不受影响。"
+    const val END_STREAM = "结束直播"
+    const val KEEP_STREAMING = "继续直播"
 
     /** The root pill's stop button, shown wherever the stream outlives the monitor screen. */
-    const val STOP = "Stop"
+    const val STOP = "停止"
 
-    const val DISMISS = "Dismiss"
-    const val RESTART = "Restart stream"
+    const val DISMISS = "关闭"
+    const val RESTART = "重新开始直播"
 
     /** The notice after a stream ends, or null when it needs none (the operator stopped it). */
     fun notice(end: LiveStreamEnd): String? = when (end) {
@@ -234,9 +234,9 @@ object LiveStreamCopy {
             "The camera is not responding. Hold its power button about 10 seconds to restart it."
     }
 
-    const val CAMERA_RETRY = "Retry"
+    const val CAMERA_RETRY = "重试"
 
-    fun startOnNetwork(name: String) = "Go live over $name"
+    fun startOnNetwork(name: String) = "通过 $name 开始直播"
 
     fun warning(warning: LiveStreamWarning): String = when (warning) {
         LiveStreamWarning.HOT -> "The phone is hot. The stream continues; give it air or shade."
@@ -257,13 +257,13 @@ object LiveStreamCopy {
         LiveStreamEligibility.NO_CAMERA -> "Connect a camera to go live."
     }
 
-    const val QUALITY_UNKNOWN = "Set from the camera when you go live."
-    const val QUALITY_CAMERA_FEED = "Camera feed"
-    const val QUALITY_UPSCALED = "1080p upscaled"
-    const val QUALITY_UPSCALED_DETAIL = "The camera feed scaled up to 1080p, with your LUT."
-    const val QUALITY_CAMERA = "1080p from camera"
-    const val QUALITY_CAMERA_DETAIL = "Sharper picture, encoded by the camera, standard color, no LUT."
-    const val QUALITY_CAMERA_NEEDS_NETWORK = "Save a shared network in the camera's Wi-Fi setup to use this."
+    const val QUALITY_UNKNOWN = "开始直播时由相机决定。"
+    const val QUALITY_CAMERA_FEED = "相机原始画面"
+    const val QUALITY_UPSCALED = "1080p 放大"
+    const val QUALITY_UPSCALED_DETAIL = "相机画面放大到 1080p，并套用你的 LUT。"
+    const val QUALITY_CAMERA = "相机原生 1080p"
+    const val QUALITY_CAMERA_DETAIL = "更清晰，由相机编码，标准色彩，不套 LUT。"
+    const val QUALITY_CAMERA_NEEDS_NETWORK = "需先在相机的 Wi-Fi 设置里保存共享网络才能使用。"
 
     fun quality(quality: LiveStreamQuality?): String {
         quality ?: return QUALITY_UNKNOWN
@@ -280,8 +280,8 @@ object LiveStreamCopy {
 
     /** `<w>` is the source height times 9 / 16, rounded down. */
     fun verticalNote(sourceHeight: Int): String =
-        "This service takes a vertical picture: the stream is a 9:16 center crop of the camera picture, " +
-            "about ${sourceHeight * 9 / 16} pixels wide from a ${sourceHeight}p feed before scaling."
+        "该平台使用竖屏画面：推流内容是从相机画面中央裁出的 9:16，" +
+            "在 ${sourceHeight}p 源上约 ${sourceHeight * 9 / 16} 像素宽，然后才缩放。"
 
     /** Server and key problems, by engine error name; [custom] for the Custom server's wording. */
     fun problem(engineError: String, custom: Boolean): String = when (engineError) {
@@ -297,7 +297,7 @@ object LiveStreamCopy {
         LiveStreamHealth.OFFLINE -> "Offline"
     }
 
-    fun dropped(count: Int) = "Dropped $count"
+    fun dropped(count: Int) = "已丢帧 $count"
 
     fun statusLabel(status: LiveStreamStatusState): String {
         val connection = when (status.health) {

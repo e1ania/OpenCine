@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 
 /** The selection bar's Close, which leaves selection mode. Swift twin: `MonitorMediaSelectionCopy`. */
 object MonitorMediaSelectionCopy {
-    const val EXIT = "Exit selection"
+    const val EXIT = "退出多选"
     const val EXIT_TAG = "monitor.media.selection.close"
 }
 

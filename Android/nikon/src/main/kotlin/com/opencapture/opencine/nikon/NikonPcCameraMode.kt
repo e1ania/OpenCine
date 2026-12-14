@@ -65,15 +65,15 @@ public object NikonPcCameraMode {
 public object NikonRemoteModeText {
     /** Why the offer appears and what accepting it costs, shown with the refused setting. */
     public const val OFFER: String =
-        "Remote Mode lets the app set it. The camera's dials stop working until you disconnect, " +
-            "and leaving Remote Mode returns every setting to the dial positions."
+        "远程模式允许 App 设置参数。断开连接前，相机上的拨盘将失效，" +
+            "退出远程模式后所有设置会回到拨盘所在位置。"
 
     /** The offer's action. */
-    public const val ACTION: String = "Use Remote Mode"
+    public const val ACTION: String = "使用远程模式"
 
     /** Shown once the camera confirms remote mode. */
-    public const val HELD: String = "Remote Mode on. The camera's dials are off until you disconnect."
+    public const val HELD: String = "远程模式已开启。断开连接前相机拨盘无效。"
 
     /** Shown when the camera refuses to change mode (busy releasing, focusing or recording). */
-    public const val REFUSED: String = "The camera could not switch to Remote Mode now. Try again."
+    public const val REFUSED: String = "相机暂时无法切换到远程模式，请重试。"
 }
