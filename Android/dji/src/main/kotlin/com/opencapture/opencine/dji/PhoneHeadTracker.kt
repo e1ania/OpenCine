@@ -13,6 +13,18 @@ import com.opencapture.opencine.vocabulary.CameraCommands
 import com.opencapture.opencine.vocabulary.GimbalMode
 
 /**
+ * How long a calibration waits for a still head before it centres on the pose it already has.
+ * A hand-held phone never quite settles, and a lock is more useful than an endless "hold still".
+ */
+private const val CALIBRATE_PATIENCE_S: Double = 2.5
+
+/** Consecutive refused targets before the operator is told (about one second at 50 Hz). */
+private const val REFUSE_NOTE_AT: Int = 50
+
+/** Consecutive refused targets before a fresh run token is taken (about five seconds). */
+private const val RECLAIM_TOKEN_AT: Int = 250
+
+/**
  * The phone's own IMU as a head-tracking source, standing in for CMHeadphoneMotionManager.
  *
  * `TYPE_GAME_ROTATION_VECTOR` is preferred over `TYPE_ROTATION_VECTOR`: both are fused by the
@@ -21,6 +33,12 @@ import com.opencapture.opencine.vocabulary.GimbalMode
  *
  * Everything here runs on one sensor thread. The only outbound calls are the sink's, which the
  * datalink driver already paces on its serial TX executor.
+ *
+ * The lock is sticky on purpose. Every transient condition — a stick touch, a programmed move, a
+ * datalink rebuild that clears the camera's attitude report for a second, a single target the
+ * driver refused — used to end the run and throw the captured forward away, so head tracking
+ * worked for a few seconds and then went quiet with nothing on screen to say why. Only a mode
+ * the firmware cannot drive, the operator's switch, or a lost link end it now.
  */
 public class PhoneHeadTracker(
     context: Context,
@@ -64,7 +82,22 @@ public class PhoneHeadTracker(
     private var token: Long? = null
     private var noteBudgetAt: Double = 0.0
 
+    /** How long a calibration waits for a still head before it centres on what it has. */
+    private var calibrateStartedAt: Double = Double.NaN
+
+    /** Consecutive targets the driver refused; a refusal is a pause, never an end. */
+    private var refused: Int = 0
+
+    /** One note per pause, not one per sensor sample. */
+    private var pauseNoted: Boolean = false
+
+    /** Driving was interrupted and the operator has been told; cleared by the next good target. */
+    private var degraded: Boolean = false
+
     public val isAvailable: Boolean get() = poseSensor != null && sensors != null
+
+    /** True while a captured forward is driving the gimbal, so a reconnect can keep it. */
+    public val hasLock: Boolean get() = armed
 
     public fun start(): Boolean {
         val manager = sensors ?: return false
@@ -83,6 +116,7 @@ public class PhoneHeadTracker(
         disarm()
         armed = false
         calibrating = false
+        calibrateStartedAt = Double.NaN
         track.reset()
     }
 
@@ -98,7 +132,12 @@ public class PhoneHeadTracker(
             return
         }
         calibrating = true
-        armed = false
+        calibrateStartedAt = now()
+        refused = 0
+        // An existing lock keeps driving while the new forward is measured. A calibration that
+        // cannot complete (head moving, gimbal parked at a stop) must not take the gimbal away
+        // in the middle of a take; it only decides where "forward" is once it succeeds.
+        if (!track.isCentered) armed = false
         calibrateLocked()
     }
 
@@ -106,6 +145,10 @@ public class PhoneHeadTracker(
     public fun disarm() {
         armed = false
         calibrating = false
+        calibrateStartedAt = Double.NaN
+        refused = 0
+        pauseNoted = false
+        degraded = false
         token?.let { sink.endNativeHeadTrack(it) }
         token = null
         track.reset()
@@ -124,7 +167,8 @@ public class PhoneHeadTracker(
                 // SensorEvent timestamps share the boot clock with SystemClock.elapsedRealtimeNanos,
                 // the same clock the datalink driver stamps arrivals with.
                 measuredAt = event.timestamp / 1_000_000_000.0
-                if (calibrating) calibrateLocked() else if (armed) apply()
+                if (calibrating) calibrateLocked()
+                if (armed) apply()
             }
         }
     }
@@ -138,25 +182,45 @@ public class PhoneHeadTracker(
         }
         when (val result = track.center(sink.liveGimbalPose(), gyro[0], gyro[1], gyro[2])) {
             HeadTrackCenter.WAITING_FOR_GIMBAL -> noteOnce("头部追踪正在等待云台")
-            HeadTrackCenter.WAITING_FOR_STILL -> noteOnce("请保持不动以设定正前方")
-            HeadTrackCenter.CENTERED -> {
-                origin = quat
-                calibrating = false
-                armed = true
-                sink.note("头部锁定已设定，云台开始跟随")
+            HeadTrackCenter.WAITING_FOR_STILL -> {
+                val waited = now() - calibrateStartedAt
+                if (waited >= CALIBRATE_PATIENCE_S && track.centerForced(sink.liveGimbalPose())) {
+                    lock(noted = "头部锁定已设定（未等到完全静止）")
+                } else {
+                    noteOnce("请保持不动以设定正前方")
+                }
             }
+            HeadTrackCenter.CENTERED -> lock(noted = "头部锁定已设定，云台开始跟随")
         }
+    }
+
+    private fun lock(noted: String) {
+        origin = quat
+        calibrating = false
+        calibrateStartedAt = Double.NaN
+        refused = 0
+        pauseNoted = false
+        degraded = false
+        armed = true
+        sink.note(noted)
     }
 
     private fun apply() {
         val host = sink
         if (!host.headTrackCanDrive()) {
-            disarm()
+            // A pause, not an end. A stick touch, a programmed move or a phase change while the
+            // feed rejoins must not throw away the captured forward: the next sample resumes.
+            degraded = true
+            if (!pauseNoted) {
+                pauseNoted = true
+                sink.note("头部追踪已暂停")
+            }
             return
         }
+        pauseNoted = false
         if (!HeadTrack.isFresh(measuredAt, now())) {
-            disarm()
-            sink.note("头部动作丢失，正在等待手机 IMU")
+            degraded = true
+            noteOnce("头部动作丢失，正在等待手机 IMU")
             return
         }
         HeadTrackModes.stop(host.gimbalMode())?.let { stop ->
@@ -164,19 +228,32 @@ public class PhoneHeadTracker(
             host.note(stop.note)
             return
         }
-        host.liveGimbalPose() ?: run {
-            disarm()
+        if (host.liveGimbalPose() == null) {
+            // The camera's own attitude report is missing (a datalink rebuild clears it). The
+            // lock survives: a rebuild is a gap of a second or two, not the end of the run.
+            degraded = true
+            noteOnce("云台反馈中断，正在等待")
             return
         }
         val look = HeadTrack.look(quat, origin, mounting)
-        val target = track.target(look.first, look.second) ?: run {
-            disarm()
+        val target = track.target(look.first, look.second) ?: return
+        val current = token ?: host.beginNativeHeadTrack()?.also { token = it } ?: return
+        if (host.updateNativeHeadTrack(target, current)) {
+            refused = 0
+            if (degraded) {
+                degraded = false
+                host.note("头部追踪已恢复")
+            }
             return
         }
-        val current = token ?: host.beginNativeHeadTrack()?.also { token = it } ?: return
-        if (!host.updateNativeHeadTrack(target, current)) {
-            disarm()
-            host.note(HeadTrackModes.pastReach.note)
+        degraded = true
+        refused += 1
+        if (refused == REFUSE_NOTE_AT) host.note("云台没有响应头部追踪，正在重试")
+        if (refused >= RECLAIM_TOKEN_AT) {
+            // The run this token belonged to is gone (the session ended it, or the driver retired
+            // the socket). Take a fresh token instead of pushing at a dead one forever.
+            refused = 0
+            token = host.beginNativeHeadTrack()?.also { token = it }
         }
     }
 

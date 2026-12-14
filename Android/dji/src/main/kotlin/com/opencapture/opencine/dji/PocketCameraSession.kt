@@ -452,7 +452,14 @@ class PocketCameraSession(
 
         override fun endNativeHeadTrack(token: Long) = endHeadTrackDrive(token)
 
-        override fun note(text: String) = DjiLog.log("info", "headtrack", "note", text)
+        /**
+         * The operator has to see why the gimbal stopped following. A log line alone left head
+         * tracking looking simply broken whenever a pause or a refused target needed explaining.
+         */
+        override fun note(text: String) {
+            DjiLog.log("info", "headtrack", "note", text)
+            _controlNote.value = text
+        }
     }
 
     private val headTracker: PhoneHeadTracker by lazy { PhoneHeadTracker(appContext, headTrackSink) }
@@ -512,14 +519,15 @@ class PocketCameraSession(
 
     /**
      * A stored switch survives a reconnect: a fresh link re-registers the sensor and captures
-     * shared forward again. Re-capturing is unconditional because a link that dropped without a
-     * full disconnect keeps the sensor registered but drops the lock, and an uncalibrated tracker
-     * would silently drive nothing.
+     * shared forward again. A lock that outlived the gap keeps its forward — re-zeroing it on
+     * every phase blip would move the operator's horizon for no reason — so only a run that
+     * actually lost the lock re-captures.
      */
     private fun resumeHeadTrackingIfWanted() {
         if (!headTrackWanted) return
         if (!headTrackStarted) headTrackStarted = headTracker.start()
-        if (headTrackStarted) headTracker.calibrate()
+        if (!headTrackStarted) return
+        if (!headTracker.hasLock) headTracker.calibrate()
     }
 
     val isHeadTrackingEnabled: Boolean get() = headTrackWanted

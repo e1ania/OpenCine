@@ -135,17 +135,36 @@ public class HeadTrackNative(private val bounds: MotionBounds) {
         gyroUp: Double,
         gyroYaw: Double,
     ): HeadTrackCenter {
-        if (pose == null || pose.nativePitchDeg == null) return HeadTrackCenter.WAITING_FOR_GIMBAL
-        if (!pose.yawDeg.isFinite() || !pose.pitchDeg.isFinite()) return HeadTrackCenter.WAITING_FOR_GIMBAL
-        if (pose !in bounds) return HeadTrackCenter.WAITING_FOR_GIMBAL
+        if (!isCentrable(pose)) return HeadTrackCenter.WAITING_FOR_GIMBAL
         if (HeadTrack.gyroMagnitude(gyroRight, gyroUp, gyroYaw) >= HeadTrack.STILL_RAD_PER_SEC) {
             return HeadTrackCenter.WAITING_FOR_STILL
         }
+        adopt(pose!!)
+        return HeadTrackCenter.CENTERED
+    }
+
+    /**
+     * Capture shared forward without waiting for a still head. A hand-held phone never quite
+     * settles, and an operator who keeps moving must still end up with a lock instead of a
+     * calibration that waits forever.
+     */
+    public fun centerForced(pose: GimbalWaypoint?): Boolean {
+        if (!isCentrable(pose)) return false
+        adopt(pose!!)
+        return true
+    }
+
+    private fun isCentrable(pose: GimbalWaypoint?): Boolean {
+        if (pose == null || pose.nativePitchDeg == null) return false
+        if (!pose.yawDeg.isFinite() || !pose.pitchDeg.isFinite()) return false
+        return pose in bounds
+    }
+
+    private fun adopt(pose: GimbalWaypoint) {
         origin = pose
         lastTarget = pose
         lookRight = 0.0
         lookUp = 0.0
-        return HeadTrackCenter.CENTERED
     }
 
     public fun target(lookRightDeg: Double, lookUpDeg: Double): GimbalWaypoint? {
