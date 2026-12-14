@@ -118,6 +118,25 @@ open class OperatorPreferenceStore @JvmOverloads constructor(
         motionPreferences(context).headTrackingEnabled = value
     }
 
+    /** The head-tracking axis mapping: a mount that mirrors or rotates the look is corrected here. */
+    fun headTrackingInvertPitch(context: Context): Boolean = motionPreferences(context).headTrackingInvertPitch
+
+    fun setHeadTrackingInvertPitch(context: Context, value: Boolean) {
+        motionPreferences(context).headTrackingInvertPitch = value
+    }
+
+    fun headTrackingInvertYaw(context: Context): Boolean = motionPreferences(context).headTrackingInvertYaw
+
+    fun setHeadTrackingInvertYaw(context: Context, value: Boolean) {
+        motionPreferences(context).headTrackingInvertYaw = value
+    }
+
+    fun headTrackingSwapAxes(context: Context): Boolean = motionPreferences(context).headTrackingSwapAxes
+
+    fun setHeadTrackingSwapAxes(context: Context, value: Boolean) {
+        motionPreferences(context).headTrackingSwapAxes = value
+    }
+
     fun virtualJoystickInvertPan(context: Context): Boolean = motionPreferences(context).virtualJoystickInvertPan
 
     fun setVirtualJoystickInvertPan(context: Context, value: Boolean) {

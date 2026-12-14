@@ -201,4 +201,7 @@
     <string name="controls_reconnecting_x_of_x">Reconnecting… %1$s of %2$s</string>
     <string name="controls_joining">Joining…</string>
     <string name="controls_head_tracking_help">Drives the gimbal from this phone\'s own motion sensors, for a phone mounted on the operator\'s head. Turning it on captures shared forward; turn it off and on again to recenter.</string>
+    <string name="controls_head_tracking_invert_pitch_help">A nod up tilts the gimbal down, and a nod down tilts it up. For a phone clipped in upside down or a mount that mirrors the head.</string>
+    <string name="controls_head_tracking_invert_yaw_help">Turning the head left pans the gimbal right, and right pans left. For a mount that faces the operator instead of the subject.</string>
+    <string name="controls_head_tracking_swap_axes_help">A nod pans and a turn tilts: the two axes trade places. For a phone held upright so its screen does not face forward.</string>
 </resources>

@@ -51,6 +51,7 @@ public class PhoneHeadTracker(
     private val sink: Sink,
     private val bounds: MotionBounds = pocketGimbal.bounds,
     private val mounting: HeadTrack.Mounting = HeadTrack.Mounting.SCREEN_FORWARD,
+    initialAxes: HeadTrackAxes = HeadTrackAxes.DEFAULT,
 ) : SensorEventListener {
 
     /** What the tracker reads from and drives on the live camera session. */
@@ -103,10 +104,24 @@ public class PhoneHeadTracker(
     /** Someone else moved the gimbal while driving was paused; re-take the reference on resume. */
     private var needsReanchor: Boolean = false
 
+    /** How the head's look maps onto the gimbal axes: the mount fixes the rest. */
+    private var axes: HeadTrackAxes = initialAxes
+
     public val isAvailable: Boolean get() = poseSensor != null && sensors != null
 
     /** True while a captured forward is driving the gimbal, so a reconnect can keep it. */
     public val hasLock: Boolean get() = armed
+
+    /**
+     * Change the axis mapping while the switch is on. The captured forward still holds, but the
+     * reference pose has to be re-taken: swapping the axes changes which way the look points, and
+     * a target computed from the old reference would jump the gimbal.
+     */
+    public fun setAxes(value: HeadTrackAxes) {
+        if (value == axes) return
+        axes = value
+        needsReanchor = true
+    }
 
     public fun start(): Boolean {
         val manager = sensors ?: return false
@@ -252,7 +267,8 @@ public class PhoneHeadTracker(
         }
         if (needsReanchor && reanchor(live)) needsReanchor = false
         val look = HeadTrack.look(quat, origin, mounting)
-        val target = track.target(look.first, look.second) ?: return
+        val mapped = axes.mapping(look.first, look.second)
+        val target = track.target(mapped.first, mapped.second) ?: return
         val current = token ?: host.beginNativeHeadTrack()?.also { token = it } ?: return
         if (host.updateNativeHeadTrack(target, current)) {
             refused = 0

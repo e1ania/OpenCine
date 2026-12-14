@@ -142,6 +142,9 @@
     <string name="monitor_gimbal">Gimbal</string>
     <string name="monitor_joystick_sensitivity">Joystick sensitivity</string>
     <string name="monitor_head_tracking_experimental">Head Tracking (Experimental)</string>
+    <string name="monitor_head_tracking_invert_pitch">Invert pitch</string>
+    <string name="monitor_head_tracking_invert_yaw">Invert left / right</string>
+    <string name="monitor_head_tracking_swap_axes">Swap pitch and left / right</string>
     <string name="monitor_on_screen_joystick">On-screen joystick</string>
     <string name="monitor_size">Size</string>
     <string name="monitor_invert_pan">Invert pan</string>

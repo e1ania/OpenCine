@@ -26,6 +26,9 @@ data class MonitorMotionToggleSetting(
 fun MonitorGimbalSettings(
     sensitivity: MonitorMotionIntegerSetting,
     headTracking: MonitorMotionToggleSetting? = null,
+    headTrackingInvertPitch: MonitorMotionToggleSetting? = null,
+    headTrackingInvertYaw: MonitorMotionToggleSetting? = null,
+    headTrackingSwapAxes: MonitorMotionToggleSetting? = null,
 ) {
     MonitorSettingsRowCard(title = stringResource(R.string.monitor_gimbal)) {
         MonitorSettingsInlineRow(title = stringResource(R.string.monitor_joystick_sensitivity), help = sensitivity.help,
@@ -38,6 +41,29 @@ fun MonitorGimbalSettings(
             MonitorSettingsSwitchInlineRow(title = stringResource(R.string.monitor_head_tracking_experimental),
                 help = headTracking.help, isOn = headTracking.value) {
                 headTracking.onChange(!headTracking.value)
+            }
+            // Axis corrections only matter while the switch is on, and each one re-takes shared
+            // forward, so they stay hidden rather than inviting taps nothing is listening to.
+            val on = headTracking.value
+            if (on) {
+                headTrackingInvertPitch?.let { setting ->
+                    MonitorSettingsSwitchInlineRow(title = stringResource(R.string.monitor_head_tracking_invert_pitch),
+                        help = setting.help, isOn = setting.value, testTag = "monitor.headTracking.invertPitch") {
+                        setting.onChange(!setting.value)
+                    }
+                }
+                headTrackingInvertYaw?.let { setting ->
+                    MonitorSettingsSwitchInlineRow(title = stringResource(R.string.monitor_head_tracking_invert_yaw),
+                        help = setting.help, isOn = setting.value, testTag = "monitor.headTracking.invertYaw") {
+                        setting.onChange(!setting.value)
+                    }
+                }
+                headTrackingSwapAxes?.let { setting ->
+                    MonitorSettingsSwitchInlineRow(title = stringResource(R.string.monitor_head_tracking_swap_axes),
+                        help = setting.help, isOn = setting.value, testTag = "monitor.headTracking.swapAxes") {
+                        setting.onChange(!setting.value)
+                    }
+                }
             }
         }
     }

@@ -138,6 +138,9 @@
   <string name="monitor_gimbal">云台</string>
   <string name="monitor_joystick_sensitivity">摇杆灵敏度</string>
   <string name="monitor_head_tracking_experimental">头部追踪（实验性）</string>
+  <string name="monitor_head_tracking_invert_pitch">翻转俯仰</string>
+  <string name="monitor_head_tracking_invert_yaw">翻转左右</string>
+  <string name="monitor_head_tracking_swap_axes">交换俯仰与左右轴</string>
   <string name="monitor_on_screen_joystick">屏幕摇杆</string>
   <string name="monitor_size">大小</string>
   <string name="monitor_invert_pan">反转平移</string>

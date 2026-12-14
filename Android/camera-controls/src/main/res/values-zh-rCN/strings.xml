@@ -198,4 +198,7 @@
   <string name="controls_reconnecting_x_of_x">正在重连… %1$s / %2$s</string>
   <string name="controls_joining">正在加入…</string>
   <string name="controls_head_tracking_help">用本机自身的运动传感器驱动云台，适用于把手机固定在操作者头上的场景。开启时会捕获共同的正前方；重新居中只需关闭后再打开。</string>
+  <string name="controls_head_tracking_invert_pitch_help">抬头时云台向下、低头时向上。适用于手机倒装，或支架把头部动作镜像过来的情况。</string>
+  <string name="controls_head_tracking_invert_yaw_help">头向左转时云台向右、向右转时向左。适用于支架朝向操作者而不是拍摄对象的情况。</string>
+  <string name="controls_head_tracking_swap_axes_help">转头变成俯仰、点头变成左右，两个轴互换。适用于手机竖着放、屏幕不朝前的装法。</string>
 </resources>

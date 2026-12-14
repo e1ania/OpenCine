@@ -149,6 +149,15 @@ interface OperatorSetupModel : GamepadHost {
      */
     val headTrackingEnabled: Boolean get() = false
     fun updateHeadTrackingEnabled(value: Boolean) {}
+    /** Up becomes down; a nod up tilts the gimbal down. */
+    val headTrackingInvertPitch: Boolean get() = false
+    fun updateHeadTrackingInvertPitch(value: Boolean) {}
+    /** Left becomes right; turning the head left pans the gimbal right. */
+    val headTrackingInvertYaw: Boolean get() = false
+    fun updateHeadTrackingInvertYaw(value: Boolean) {}
+    /** Pitch and left/right trade places; a nod pans and a turn tilts. */
+    val headTrackingSwapAxes: Boolean get() = false
+    fun updateHeadTrackingSwapAxes(value: Boolean) {}
     fun updateVirtualJoystickSize(value: MonitorJoystickSize)
     fun updateVirtualJoystickInvertPan(value: Boolean)
     fun updateVirtualJoystickInvertTilt(value: Boolean)
@@ -369,6 +378,20 @@ private fun operatorSetupConfiguration(
                 headTracking = if (!gimbal) null else MonitorMotionToggleSetting(model.headTrackingEnabled,
                     stringResource(R.string.controls_head_tracking_help),
                     onChange = { changed(it, model.headTrackingEnabled, model::updateHeadTrackingEnabled) }),
+                // Axis corrections for a mirrored or rotated mount; the row only shows while the
+                // switch above is on. Each one re-takes shared forward so nothing jumps.
+                headTrackingInvertPitch = if (!gimbal) null else MonitorMotionToggleSetting(
+                    model.headTrackingInvertPitch,
+                    stringResource(R.string.controls_head_tracking_invert_pitch_help),
+                    onChange = { changed(it, model.headTrackingInvertPitch, model::updateHeadTrackingInvertPitch) }),
+                headTrackingInvertYaw = if (!gimbal) null else MonitorMotionToggleSetting(
+                    model.headTrackingInvertYaw,
+                    stringResource(R.string.controls_head_tracking_invert_yaw_help),
+                    onChange = { changed(it, model.headTrackingInvertYaw, model::updateHeadTrackingInvertYaw) }),
+                headTrackingSwapAxes = if (!gimbal) null else MonitorMotionToggleSetting(
+                    model.headTrackingSwapAxes,
+                    stringResource(R.string.controls_head_tracking_swap_axes_help),
+                    onChange = { changed(it, model.headTrackingSwapAxes, model::updateHeadTrackingSwapAxes) }),
                 joystick = if (!gimbal) null else MonitorSettingsJoystickSource(
                     size = MonitorMotionChoiceSetting(MonitorJoystickSize.entries.map { it.label },
                         model.virtualJoystickSize.label, app.help.VIRTUAL_JOYSTICK_SIZE) { label ->

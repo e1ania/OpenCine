@@ -97,6 +97,35 @@ public object HeadTrack {
 /** Why head tracking cannot drive the gimbal at all; the caller stops and shows [note] once. */
 public data class HeadTrackStop(val reason: String, val note: String)
 
+/**
+ * How the head's look direction maps onto the gimbal axes.
+ *
+ * A mount decides what "right" and "up" mean, and a clamp-, hat- or tripod-mounted phone rarely
+ * points the way the default assumes. [swap] crosses the two axes first (a nod pans, a turn
+ * tilts), then the two inverts flip a sign each, so the operator can correct a mirrored or a
+ * rotated mount without a different build. Nothing here changes the lock: shared forward is
+ * still captured once, and these only reshape the target computed from it.
+ */
+public data class HeadTrackAxes(
+    /** Up becomes down: a nod up tilts the gimbal down. */
+    public val invertPitch: Boolean = false,
+    /** Left becomes right: turning the head left pans the gimbal right. */
+    public val invertYaw: Boolean = false,
+    /** Pitch and left/right trade places: a nod pans, a turn tilts. */
+    public val swapAxes: Boolean = false,
+) {
+    /** [rightDeg] and [upDeg] as the gimbal should see them. Swap first, then the sign flips. */
+    public fun mapping(rightDeg: Double, upDeg: Double): Pair<Double, Double> {
+        val right = if (swapAxes) upDeg else rightDeg
+        val up = if (swapAxes) rightDeg else upDeg
+        return (if (invertYaw) -right else right) to (if (invertPitch) -up else up)
+    }
+
+    public companion object {
+        public val DEFAULT: HeadTrackAxes = HeadTrackAxes()
+    }
+}
+
 public enum class HeadTrackCenter {
     CENTERED,
     WAITING_FOR_GIMBAL,

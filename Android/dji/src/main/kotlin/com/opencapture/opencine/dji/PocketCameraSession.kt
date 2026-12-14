@@ -422,6 +422,9 @@ class PocketCameraSession(
     @Volatile private var headTrackWanted = false
     private var headTrackStarted = false
 
+    /** How the head's look maps onto the gimbal axes (stored by the app, applied to the tracker). */
+    @Volatile private var headTrackAxes: HeadTrackAxes = HeadTrackAxes.DEFAULT
+
     /** A head-tracking run; a late stop from an older run must not end a newer one. */
     private var headTrackToken: Long? = null
 
@@ -500,6 +503,15 @@ class PocketCameraSession(
         headTrackWanted = enabled
     }
 
+    /**
+     * The stored axis mapping, recorded before any link exists like the switch itself. A run that
+     * is already driving takes it live: the tracker re-takes the reference so nothing jumps.
+     */
+    fun setHeadTrackAxes(axes: HeadTrackAxes) {
+        headTrackAxes = axes
+        if (headTrackStarted) headTracker.setAxes(axes)
+    }
+
     /** Turn phone-IMU head tracking on (capturing shared forward now) or off. */
     fun setHeadTrackingEnabled(enabled: Boolean) {
         if (!enabled) {
@@ -508,6 +520,7 @@ class PocketCameraSession(
             return
         }
         headTrackWanted = true
+        headTracker.setAxes(headTrackAxes)
         headTrackStarted = headTracker.start()
         if (!headTrackStarted) {
             headTrackWanted = false
@@ -530,6 +543,7 @@ class PocketCameraSession(
      */
     private fun resumeHeadTrackingIfWanted() {
         if (!headTrackWanted) return
+        headTracker.setAxes(headTrackAxes)
         if (!headTrackStarted) headTrackStarted = headTracker.start()
         if (!headTrackStarted) return
         if (!headTracker.hasLock) headTracker.calibrate()

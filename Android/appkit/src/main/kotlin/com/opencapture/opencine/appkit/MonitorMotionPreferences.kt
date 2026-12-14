@@ -16,6 +16,9 @@ public class MonitorMotionPreferences(
 ) {
     public data class Keys(
         public val headTrackingEnabled: String,
+        public val headTrackingInvertPitch: String,
+        public val headTrackingInvertYaw: String,
+        public val headTrackingSwapAxes: String,
         public val gimbalStickSensitivity: String,
         public val virtualJoystickInvertPan: String,
         public val virtualJoystickInvertTilt: String,
@@ -26,7 +29,8 @@ public class MonitorMotionPreferences(
         public val gimbalDoubleTap: String,
     ) {
         init {
-            val names = listOf(headTrackingEnabled, gimbalStickSensitivity, virtualJoystickInvertPan,
+            val names = listOf(headTrackingEnabled, headTrackingInvertPitch, headTrackingInvertYaw,
+                headTrackingSwapAxes, gimbalStickSensitivity, virtualJoystickInvertPan,
                 virtualJoystickInvertTilt, virtualJoystickDeadzonePercent, virtualJoystickResponseCurve,
                 virtualJoystickSize, gimbalRamp, gimbalDoubleTap)
             require(names.all { it.isNotEmpty() } && names.toSet().size == names.size)
@@ -35,7 +39,9 @@ public class MonitorMotionPreferences(
         public companion object {
             /** The keys camera apps already use: `<prefix>HeadTrackingEnabled` and so on. */
             public fun prefixed(prefix: String): Keys = Keys(
-                "${prefix}HeadTrackingEnabled", "${prefix}GimbalStickSensitivity",
+                "${prefix}HeadTrackingEnabled", "${prefix}HeadTrackingInvertPitch",
+                "${prefix}HeadTrackingInvertYaw", "${prefix}HeadTrackingSwapAxes",
+                "${prefix}GimbalStickSensitivity",
                 "${prefix}VirtualJoystickInvertPan", "${prefix}VirtualJoystickInvertTilt",
                 "${prefix}VirtualJoystickDeadzonePercent", "${prefix}VirtualJoystickResponseCurve",
                 "${prefix}VirtualJoystickSize", "${prefix}GimbalRamp", "${prefix}GimbalDoubleTap",
@@ -62,6 +68,15 @@ public class MonitorMotionPreferences(
     public var headTrackingEnabled: Boolean
         get() = storage.getBoolean(keys.headTrackingEnabled, defaults.headTrackingEnabled)
         set(value) = storage.edit { putBoolean(keys.headTrackingEnabled, value) }
+    public var headTrackingInvertPitch: Boolean
+        get() = storage.getBoolean(keys.headTrackingInvertPitch, false)
+        set(value) = storage.edit { putBoolean(keys.headTrackingInvertPitch, value) }
+    public var headTrackingInvertYaw: Boolean
+        get() = storage.getBoolean(keys.headTrackingInvertYaw, false)
+        set(value) = storage.edit { putBoolean(keys.headTrackingInvertYaw, value) }
+    public var headTrackingSwapAxes: Boolean
+        get() = storage.getBoolean(keys.headTrackingSwapAxes, false)
+        set(value) = storage.edit { putBoolean(keys.headTrackingSwapAxes, value) }
     public var gimbalStickSensitivity: Int
         get() = storage.getInt(keys.gimbalStickSensitivity, defaults.gimbalStickSensitivity).coerceIn(limits.sensitivity)
         set(value) = storage.edit { putInt(keys.gimbalStickSensitivity, value.coerceIn(limits.sensitivity)) }
