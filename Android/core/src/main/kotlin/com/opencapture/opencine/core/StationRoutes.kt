@@ -20,10 +20,10 @@ public object StationRoutes {
     public fun steps(route: SavedRoute?): List<ConnectionStep> {
         val moving = route != null && moves(route.kind)
         return listOf(
-            ConnectionStep("Connecting over Bluetooth"),
-            ConnectionStep(if (moving) "Moving the camera to ${name(route)}" else "Joining camera Wi-Fi"),
-            ConnectionStep(if (moving) "Finding the camera" else "Opening the video link"),
-            ConnectionStep("Starting the picture"),
+            ConnectionStep("通过蓝牙连接"),
+            ConnectionStep(if (moving) "把相机移到 ${name(route)}" else "加入相机 Wi-Fi"),
+            ConnectionStep(if (moving) "寻找相机" else "打开图传链路"),
+            ConnectionStep("启动画面"),
         )
     }
 

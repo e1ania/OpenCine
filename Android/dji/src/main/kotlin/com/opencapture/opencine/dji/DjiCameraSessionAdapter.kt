@@ -562,7 +562,7 @@ class DjiCameraSessionAdapter(
             CommandRejection.SessionClosed, CommandRejection.WrongSession, CommandRejection.NotConnected,
             CommandRejection.StaleEpoch, CommandRejection.NoAuthority,
             -> port.noteControlRejection("not live")
-            CommandRejection.RecordingStateUnknown -> port.noteControlRejection("Waiting for the camera's record state")
+            CommandRejection.RecordingStateUnknown -> port.noteControlRejection("正在等待相机的录制状态")
             else -> Unit
         }
     }

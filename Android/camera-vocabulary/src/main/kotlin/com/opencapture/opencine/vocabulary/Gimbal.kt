@@ -29,9 +29,9 @@ enum class GimbalSpeed(val wire: Int, val label: String) {
 }
 
 enum class GimbalRamp(val raw: Int, val label: String, val tau: Double) {
-    OFF(0, "Off", 0.0),
-    SOFT(1, "Soft", 0.35),
-    MEDIUM(2, "Medium", 0.18),
+    OFF(0, "关闭", 0.0),
+    SOFT(1, "柔和", 0.35),
+    MEDIUM(2, "中等", 0.18),
     ;
 
     companion object {
@@ -43,8 +43,8 @@ enum class GimbalRamp(val raw: Int, val label: String, val tau: Double) {
 
 /** Stick double-tap and gamepad Circle/B: body recenter or a world-level snap. */
 enum class GimbalDoubleTap(val raw: Int, val label: String) {
-    RECENTER(0, "Recenter"),
-    LEVEL(1, "Level"),
+    RECENTER(0, "回中"),
+    LEVEL(1, "水平校准"),
     ;
 
     companion object {

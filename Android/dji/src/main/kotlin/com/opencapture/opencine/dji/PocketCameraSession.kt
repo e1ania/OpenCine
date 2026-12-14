@@ -499,7 +499,7 @@ class PocketCameraSession(
         headTrackStarted = headTracker.start()
         if (!headTrackStarted) {
             headTrackWanted = false
-            DjiLog.log("warning", "headtrack", "unavailable", "This phone has no rotation vector sensor")
+            DjiLog.log("warning", "headtrack", "unavailable", "这台手机没有旋转矢量传感器")
             return
         }
         headTracker.calibrate()
@@ -1537,13 +1537,13 @@ class PocketCameraSession(
             joinedSSID = null
             // Wi-Fi: this phone joins first. Hotspot: the phone hosts it and joins nothing.
             if (!hotspot) {
-                _setupProgress.value = "Joining ${network.ssid} on this phone"
+                _setupProgress.value = "正在本机加入 ${network.ssid}"
                 if (!station.join(network.ssid, network.password)) {
                     error("this phone could not join the Wi-Fi. Check the password and that the network is in range")
                 }
             }
             if (camera.model.family == "nano") {
-                _setupProgress.value = "Waking camera Wi-Fi"
+                _setupProgress.value = "正在唤醒相机 Wi-Fi"
                 val wake = exchangeBle(DjiNative.CMD_SESSION_5310)
                 if (!wake.contentEquals(byteArrayOf(1, 0, 0, 0))) {
                     error("the Nano did not confirm its Wi-Fi wake. Keep it powered on and try again")
@@ -1572,7 +1572,7 @@ class PocketCameraSession(
                 log = ::stationLog,
             )
             if (outcome == StationJoin.Outcome.JOINED) {
-                _setupProgress.value = "Finding the camera on ${network.ssid}"
+                _setupProgress.value = "正在 ${network.ssid} 上寻找相机"
                 // A router hands the camera an address, then its services start: about 40 s
                 // after the join on a Pocket 4 Pro on a home /24 (iOS, 2026-09-24).
                 if (!openStationDatalink(camera, identity, patienceMs = STATION_FIND_MS)) {
@@ -3780,7 +3780,7 @@ class PocketCameraSession(
             payload = CameraCommands.gimbalRecenter(),
             receiver = CameraCommands.RX_GIMBAL,
         )
-        _controlNote.value = "Gimbal re-centered"
+        _controlNote.value = "云台已回中"
     }
 
     fun flipGimbal() {
@@ -4163,7 +4163,7 @@ class PocketCameraSession(
     fun beginMediaBrowse() {
         markBrowsingMedia(true)
         // The camera owns playback: DJI Mimo sends no enter or listing here, and
-        // ours put "Playback in progress" on the body. Closing still exits.
+        // ours put "正在回放" on the body. Closing still exits.
         if (_cameraGalleryOpen.value) {
             DjiLog.log("info", "media", "gallery", "media: opened for camera gallery — no enter playback")
             return
@@ -4710,7 +4710,7 @@ class PocketCameraSession(
         val angle = if (pending != null && remaining == null && formatReported &&
             now < pending.activeDeadline) pending.shutterAngle else null
         if (pending?.shutterAngle != null && now >= pending.activeDeadline) {
-            _controlNote.value = "Frame rate unconfirmed; choose the shutter angle again"
+            _controlNote.value = "帧率未确认，请重新选择快门角度"
         }
         return next to angle
     }
@@ -4894,7 +4894,7 @@ class PocketCameraSession(
         val from = _status.value.colorMode
         // Do not pin color; holdZoomWrite must see live D-Log2 until the body hops.
         colorPin = null
-        _controlNote.value = "D-Log (D-Log2 cannot zoom)"
+        _controlNote.value = "D-Log（D-Log2 无法变焦）"
         fireKind(
             DjiNative.CMD_SET_COLOR_MODE,
             colorModeExtra(next),

@@ -89,7 +89,7 @@ class StationJoin(
     ): Outcome {
         if (identity.size <= 2 || identity[0].toInt() != 0) throw Failure.Rejected()
         if (hasPreview && !experimental) {
-            status("Selecting Video mode")
+            status("正在切换到视频模式")
             send(DjiNative.CMD_MULTICAM_VIDEO_MODE)
             sleep(2_000)
         }
@@ -103,7 +103,7 @@ class StationJoin(
         log("station role ${spaced(role)} experimental=$experimental decision=$decision")
         if (isUnrecognizedRole(role)) log("station role ${spaced(role)} (unrecognized), trying STA switch")
         if (decision == "alreadyStation" && probeExistingStation && (!hotspot || hotspotReady())) {
-            status("Finding camera on Wi-Fi")
+            status("正在 Wi-Fi 上寻找相机")
             if (verifyOnNetwork()) return Outcome.VERIFIED
         }
         if (decision != "alreadyStation") {
@@ -135,11 +135,11 @@ class StationJoin(
                 if (!stationReady) throw Failure.RoleStarting()
             }
         }
-        status("Waiting for camera Wi-Fi")
+        status("正在等待相机 Wi-Fi")
         sleep(policy.prepareSettleMs)
         var attempt = 1
         joinLoop@ while (attempt <= policy.maximumAttempts) {
-            status("Joining Wi-Fi · attempt $attempt of ${policy.maximumAttempts}")
+            status("正在加入 Wi-Fi · 第 $attempt 次，共 ${policy.maximumAttempts} 次")
             val joined = try {
                 exchange(DjiNative.CMD_MULTICAM_JOIN, "$ssid\u001f$password", policy.replyTimeoutMs)
             } catch (error: TimeoutCancellationException) {
@@ -178,7 +178,7 @@ class StationJoin(
             when (decide("joinDecision", JSONObject().put("reply", hex(joined)).put("attempt", attempt).toString())) {
                 "connected" -> break@joinLoop
                 "retry" -> {
-                    status("Retrying Wi-Fi connection")
+                    status("正在重试 Wi-Fi 连接")
                     sleep(policy.retryDelayMs)
                     attempt += 1
                 }
@@ -187,7 +187,7 @@ class StationJoin(
         }
         if (hotspot) {
             // The phone's hotspot bridge may appear only after the camera associates.
-            status("Waiting for the hotspot")
+            status("正在等待热点")
             var waited = 0L
             while (!hotspotReady() && waited < HOTSPOT_WAIT_MS) {
                 sleep(250)

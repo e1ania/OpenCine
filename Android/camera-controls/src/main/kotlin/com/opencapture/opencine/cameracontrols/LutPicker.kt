@@ -163,13 +163,13 @@ internal fun lutPickerLibraries(
             caption = cameraCaption(copy, selection, colorMode, profile, isPhoto),
         ),
         LutPickerLibrary(
-            title = "Creative", entries = creativeEntries.map(::entry),
+            title = "创意", entries = creativeEntries.map(::entry),
             isCurrent = category == LutCategory.CREATIVE, selectedId = selected(creativeEntries),
             onSelect = pick, representative = representative(creativeEntries, "creativeMono"),
             caption = creativeCaption(copy, selection, colorMode, profile, isPhoto),
         ),
         LutPickerLibrary(
-            title = "Custom", entries = customEntries.map(::entry), layout = LutPickerLayout.FILES,
+            title = "自定义", entries = customEntries.map(::entry), layout = LutPickerLayout.FILES,
             isCurrent = category == LutCategory.CUSTOM, selectedId = selected(customEntries),
             onSelect = pick, empty = LutPickerEmpty(hint = copy.customHint), onImport = onImport,
             onDelete = { look -> customEntries.firstOrNull { it.id == look.id }?.let(onClear) },

@@ -40,11 +40,11 @@ class DjiStationCommissioner(
         try {
             client.connect(camera)
             if (camera.model.family == "nano") {
-                progress("Waking camera Wi-Fi")
+                progress("正在唤醒相机 Wi-Fi")
                 val wake = client.exchange(DjiNative.CMD_SESSION_5310).payload.map { it.toInt() and 0xFF }
                 if (wake != listOf(1, 0, 0, 0)) {
                     throw MultiviewFailure.Message(
-                        "The Nano did not confirm its Wi-Fi wake. Keep it powered on and try again.")
+                        "Nano 没有确认 Wi-Fi 已唤醒。请保持相机开机后重试。")
                 }
                 delay(1_000)
             }

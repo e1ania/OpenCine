@@ -13,7 +13,7 @@ public class DjiCommandOwner {
     @Synchronized internal fun admits(source: UUID): Boolean = active && source == window
 }
 
-public class DjiCommandAdmissionException : IllegalStateException("Command authority expired")
+public class DjiCommandAdmissionException : IllegalStateException("控制权已过期")
 
 /** Explicit authority for one queued operation. The supplied predicate must be thread-safe. */
 public class DjiCommandAdmission(

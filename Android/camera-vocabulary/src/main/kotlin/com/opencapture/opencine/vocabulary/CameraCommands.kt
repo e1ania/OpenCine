@@ -587,10 +587,10 @@ object CameraCommands {
 
 /** AF-C submenu. `0x02/0x8E` pid `0x003B`. SET/GET value is `01 <mode>`. */
 enum class FocusTrackMode(val raw: Int, val label: String) {
-    DEFAULT(0x00, "Default"),
-    PRODUCT_SHOWCASE(0x01, "Product Showcase"),
-    SUBJECT_LOCK(0x02, "Subject Lock Tracking"),
-    REGISTERED_PRIORITY(0x03, "Registered Subject Priority"),
+    DEFAULT(0x00, "默认"),
+    PRODUCT_SHOWCASE(0x01, "产品展示"),
+    SUBJECT_LOCK(0x02, "主体锁定追踪"),
+    REGISTERED_PRIORITY(0x03, "已注册主体优先"),
     ;
 
     companion object {

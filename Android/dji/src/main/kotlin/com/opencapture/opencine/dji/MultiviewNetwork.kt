@@ -84,7 +84,7 @@ class MultiviewDiscovery(private val path: SharedWiFi) {
     }
 
     class UnsupportedSubnet :
-        Exception("Automatic discovery needs a shared IPv4 network with at most 1,022 device addresses.")
+        Exception("自动发现需要同一个 IPv4 网段，且设备地址不超过 1,022 个。")
 
     private companion object {
         const val BATCH = 24
@@ -253,11 +253,11 @@ class MultiviewProvisioner(context: Context) {
 
 /** iOS `MultiviewSession.Failure`. */
 sealed class MultiviewFailure(message: String) : Exception(message) {
-    class Timeout : MultiviewFailure("Camera did not respond. Close other camera apps and try again.")
-    class Unavailable : MultiviewFailure("Camera is not nearby. Check that it is powered on.")
-    class PairingDeferred : MultiviewFailure("Camera is not ready to pair again. Please try again.")
-    class Rejected : MultiviewFailure("Camera could not complete this step. Check the Wi-Fi details and try again.")
-    class Network : MultiviewFailure("Join the shared Wi-Fi network on this device first.")
+    class Timeout : MultiviewFailure("相机没有响应。请关闭其他相机应用后重试。")
+    class Unavailable : MultiviewFailure("找不到相机。请确认相机已开机。")
+    class PairingDeferred : MultiviewFailure("相机还不能再次配对。请重试。")
+    class Rejected : MultiviewFailure("相机无法完成这一步。请检查 Wi-Fi 信息后重试。")
+    class Network : MultiviewFailure("请先让本机加入共享 Wi-Fi 网络。")
     class Message(text: String) : MultiviewFailure(text)
 }
 

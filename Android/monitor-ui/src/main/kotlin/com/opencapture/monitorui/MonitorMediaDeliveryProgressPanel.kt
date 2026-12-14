@@ -95,7 +95,7 @@ internal fun MonitorMediaDeliveryProgressContent(
         } else {
             ProgressStatus(value, showsInlineProgress,
                 Modifier.weight(1f).monitorChromeClickable(onClick = onExpand)
-                    .semantics { onClick(label = "Expand delivery progress") { onExpand(); true } }
+                    .semantics { onClick(label = "展开交付进度") { onExpand(); true } }
                     .testTag("monitor.share.progress.expand"), destinationIcon)
         }
         onCancel?.let {

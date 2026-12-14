@@ -94,7 +94,7 @@ public class PhoneHeadTracker(
     /** Capture shared forward. Needs a live, in-reach gimbal pose and a still head. */
     public fun calibrate() {
         if (!isAvailable) {
-            sink.note("This phone has no rotation vector sensor")
+            sink.note("这台手机没有旋转矢量传感器")
             return
         }
         calibrating = true
@@ -133,17 +133,17 @@ public class PhoneHeadTracker(
 
     private fun calibrateLocked() {
         if (!HeadTrack.isFresh(measuredAt, now())) {
-            noteOnce("Waiting for head motion")
+            noteOnce("正在等待头部动作")
             return
         }
         when (val result = track.center(sink.liveGimbalPose(), gyro[0], gyro[1], gyro[2])) {
-            HeadTrackCenter.WAITING_FOR_GIMBAL -> noteOnce("Head tracking waiting for gimbal")
-            HeadTrackCenter.WAITING_FOR_STILL -> noteOnce("Hold still to set forward")
+            HeadTrackCenter.WAITING_FOR_GIMBAL -> noteOnce("头部追踪正在等待云台")
+            HeadTrackCenter.WAITING_FOR_STILL -> noteOnce("请保持不动以设定正前方")
             HeadTrackCenter.CENTERED -> {
                 origin = quat
                 calibrating = false
                 armed = true
-                sink.note("Head lock set. Gimbal follows")
+                sink.note("头部锁定已设定，云台开始跟随")
             }
         }
     }
@@ -156,7 +156,7 @@ public class PhoneHeadTracker(
         }
         if (!HeadTrack.isFresh(measuredAt, now())) {
             disarm()
-            sink.note("Head motion lost. Waiting for the phone IMU")
+            sink.note("头部动作丢失，正在等待手机 IMU")
             return
         }
         HeadTrackModes.stop(host.gimbalMode())?.let { stop ->

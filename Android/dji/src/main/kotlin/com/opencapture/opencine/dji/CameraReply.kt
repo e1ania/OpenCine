@@ -13,11 +13,11 @@ sealed class CameraReply {
     val message: String
         get() =
             when (this) {
-                Ok -> "ok"
-                WrongState -> "camera rejected that in this mode"
-                BadParameter -> "camera rejected that value"
-                Unsupported -> "camera does not support that command"
-                is Other -> "camera reply 0x%02X".format(code)
+                Ok -> "成功"
+                WrongState -> "相机在当前模式下拒绝了该操作"
+                BadParameter -> "相机拒绝了该数值"
+                Unsupported -> "相机不支持该指令"
+                is Other -> "相机返回 0x%02X".format(code)
             }
 
     companion object {

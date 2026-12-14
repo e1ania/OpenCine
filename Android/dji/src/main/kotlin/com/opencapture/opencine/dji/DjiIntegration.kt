@@ -89,11 +89,49 @@ object DjiFailures {
         val tip = "pairing timed out" in lower || "never answered the datalink handshake" in lower
         val sentence =
             when {
+                // Session copy that is already Chinese passes straight through.
+                trimmed.any { it.code in 0x4E00..0x9FFF } -> trimmed
                 "never answered the datalink handshake" in lower -> "相机始终没有响应图传链路。"
                 "timed out" in lower || "timeout" in lower ->
                     "相机没有及时响应。请检查蓝牙后重试。"
-                "disconnected" in lower -> "相机断开了连接，请重试。"
-                else -> trimmed.replaceFirstChar { it.uppercase() }.let { if (it.endsWith(".")) it else "$it." }
+                "disconnected" in lower || "disappeared" in lower -> "相机断开了连接，请重试。"
+                "password is missing" in lower -> "这台手机上缺少该设置的密码。请编辑设置并重新输入。"
+                "nano did not confirm" in lower -> "Nano 没有确认 Wi-Fi 已唤醒。请保持相机开机后重试。"
+                "cannot reach it there" in lower ->
+                    "相机已加入 Wi-Fi，但本机在那里访问不到它。路由器把两者隔开了：Wi-Fi 7 路由器请为该网络关闭 MLO" +
+                        "（或另建一个不带 MLO 的相机网络），并关闭客户端隔离。改用热点设置可以绕开路由器。"
+                "couldn't join camera wi-fi" in lower ->
+                    "无法加入相机 Wi-Fi。如果 Android 弹出过加入提示，请点确认。5.8 GHz 的相机 Wi-Fi 最长要约一分钟才出现；" +
+                        "请重试，或把相机改到 2.4 GHz（设置 → 无线 → 频段）以更快加入。"
+                "could not join the wi-fi" in lower -> "相机无法加入该 Wi-Fi。请检查密码以及网络是否在范围内。"
+                "did not report a supported wi-fi mode" in lower ->
+                    "这台相机没有报告支持的 Wi-Fi 模式。此机型的共享 Wi-Fi 设置仍属实验性。"
+                "did not accept shared wi-fi mode" in lower -> "相机没有接受共享 Wi-Fi 模式。"
+                "wi-fi is still starting" in lower -> "相机 Wi-Fi 仍在启动。请在相机附近重试设置。"
+                "wi-fi did not respond" in lower -> "相机 Wi-Fi 没有响应。请在相机附近重试设置。"
+                "could not complete this step" in lower -> "相机无法完成这一步。请检查 Wi-Fi 信息后重试。"
+                "hotspot network is not available" in lower -> "请打开热点并允许其他设备加入后重试。热点网络目前不可用。"
+                "join the shared wi-fi network" in lower -> "请先让本机加入共享 Wi-Fi 网络。"
+                "camera did not respond" in lower -> "相机没有响应。请关闭其他相机应用后重试。"
+                "camera is not nearby" in lower -> "找不到相机。请确认相机已开机。"
+                "not ready to pair again" in lower -> "相机还不能再次配对。请重试。"
+                "another camera" in lower -> "网络上应答的是另一台相机。请确认只开了一台相机。"
+                "did not open the datalink" in lower -> "有设备应答，但没有打开图传链路。请重试。"
+                "camera has no duml service" in lower -> "相机没有提供 DUML 服务。请确认该机型受支持。"
+                "swift core is not loaded" in lower -> "此应用版本缺少共享相机内核。"
+                "datalink repair unavailable" in lower -> "图传链路无法修复。请重新连接相机。"
+                "camera network unavailable" in lower -> "相机网络不可用。请确认本机已连上相机 Wi-Fi。"
+                "datalink open cancelled" in lower || "datalink generation changed" in lower -> "图传连接已取消，请重试。"
+                "datalink tx did not respond" in lower -> "图传发送没有响应。请重新连接相机。"
+                "bluetooth connection unavailable" in lower -> "蓝牙连接不可用。请确认相机已开机且在附近。"
+                "service discovery failed" in lower -> "蓝牙服务发现失败。请重试。"
+                "ble write failed" in lower || "pairing arm write failed" in lower -> "蓝牙写入失败。请重试。"
+                "app registration failed" in lower -> "向相机注册本机失败。请重试。"
+                "this setup cannot be added" in lower -> "无法添加此设置。"
+                "command authority expired" in lower -> "控制权已过期，请重新连接相机。"
+                "no rotation vector sensor" in lower -> "这台手机没有旋转矢量传感器，无法做头部追踪。"
+                "handshake payload" in lower || "returned null" in lower -> "相机通讯初始化失败，请重新连接相机。"
+                else -> "连接失败：$trimmed"
             }
         return if (tip) "$sentence $DJI_APPS_TIP" else sentence
     }
@@ -198,11 +236,11 @@ class DjiIntegration(
     companion object {
         val ALL_ROUTES = setOf(RouteKind.CAMERA_ACCESS_POINT, RouteKind.INFRASTRUCTURE_NETWORK, RouteKind.PHONE_HOTSPOT)
         val MOVING_ROUTES = StationRoutes.MOVING
-        const val APPROVE = "Approve on the camera"
-        const val LOOKING = "Looking for the camera"
+        const val APPROVE = "请在相机上确认"
+        const val LOOKING = "正在寻找相机"
         /** The Wi-Fi step's caption while the session reports no setup progress (the apps' phase labels). */
-        const val READING = "Reading Wi-Fi credentials…"
-        const val JOINING = "Joining camera Wi-Fi…"
+        const val READING = "正在读取 Wi-Fi 凭据…"
+        const val JOINING = "正在加入相机 Wi-Fi…"
 
         /** The connect card's plan: camera Wi-Fi, or moving the camera to a Wi-Fi or hotspot setup. */
         fun steps(route: SavedRoute?): List<ConnectionStep> = StationRoutes.steps(route)
@@ -272,7 +310,7 @@ class DjiIntegration(
                 val network = draft.network
                 val added = StationRoutes.route(draft)
                 if (added == null || network == null) {
-                    send(ConnectionEvent.Failed(DjiFailures.classify(null, ConnectionPhase.IDLE, "This setup cannot be added.").copy(reason = ConnectionFailure.Reason.Unsupported)))
+                    send(ConnectionEvent.Failed(DjiFailures.classify(null, ConnectionPhase.IDLE, "无法添加此设置。").copy(reason = ConnectionFailure.Reason.Unsupported)))
                     return@channelFlow
                 }
                 draft.secret?.let { saveNetwork(network, it, draft.kind == RouteKind.PHONE_HOTSPOT) }

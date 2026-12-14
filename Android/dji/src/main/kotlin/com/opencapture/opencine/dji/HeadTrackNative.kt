@@ -172,11 +172,11 @@ public object HeadTrackModes {
         if (mode in driven) null
         else HeadTrackStop(
             reason = "mode=${mode.name}",
-            note = "Head tracking is off in ${mode.label}. Switch to Follow or Tilt locked, then calibrate",
+            note = "在${mode.label}模式下不做头部追踪。请切换到「跟随」或「俯仰锁定」，然后重新标定",
         )
 
     public val pastReach: HeadTrackStop = HeadTrackStop(
         reason = "pastReach",
-        note = "Gimbal past its head tracking range. Recenter, then calibrate",
+        note = "云台已超出头部追踪范围。请先回中，再重新标定",
     )
 }

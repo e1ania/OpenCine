@@ -98,24 +98,24 @@ internal class NativeZoomPauseStability(private val maximumGap: Double = 0.3) {
 /** Unpinned camera reports govern automated zoom; a motion take never changes color mode. */
 fun nativeProgramZoomFailure(program: GimbalProgram, model: CameraModel, status: CameraStatus, target: Double? = null): String? {
     if (!program.changesZoom) return null
-    if (status.colorMode == CameraCommands.COLOR_DLOG2) return "Zoom moves are unavailable in D-Log2"
+    if (status.colorMode == CameraCommands.COLOR_DLOG2) return "D-Log2 下无法做变焦运镜"
     if (status.colorMode !in setOf(CameraCommands.COLOR_NORMAL, CameraCommands.COLOR_NORMAL10,
             CameraCommands.COLOR_HDR, CameraCommands.COLOR_DLOG, CameraCommands.COLOR_DLOG_M)) {
-        return "Wait for camera color mode before a zoom move"
+        return "请先等相机色彩模式确定再做变焦运镜"
     }
     val ceiling = model.activeZoomStops(status.resolutionCode, status.shootingMode).lastOrNull() ?: 1.0
     if (listOfNotNull(program.a, program.b, program.c).any { !it.zoom.isFinite() || it.zoom < 1.0 || it.zoom > ceiling }) {
-        return "Saved zoom exceeds the current FORMAT limit"
+        return "已保存的变焦超出了当前 FORMAT 上限"
     }
     if (status.zoomFactor?.let { it.isFinite() && it in 1.0..ceiling } != true ||
-        target?.let { !it.isFinite() || it !in 1.0..ceiling } == true) return "Wait for camera zoom feedback"
+        target?.let { !it.isFinite() || it !in 1.0..ceiling } == true) return "请等待相机的变焦反馈"
     return null
 }
 
 /** Angular reports cannot refresh the lens report's independent 2.5 Hz evidence. */
 internal fun nativeProgramZoomFeedbackFailure(receivedAt: Double?, now: Double): String? =
     if (receivedAt != null && now.isFinite() && now >= receivedAt && now - receivedAt <= 0.85) null
-    else "Move interrupted: camera zoom feedback lost"
+    else "运镜中断：相机变焦反馈丢失"
 
 /** Existing subscribe/status frames are consumed before the main-thread status callback. */
 internal fun nativeProgramZoomStatus(frame: DumlFrame, status: CameraStatus, model: CameraModel): CameraStatus {
@@ -197,7 +197,7 @@ class NativeGimbalProgramRunner internal constructor(
                     stop()
                     releaseRequest(token)
                     publish(Progress(token, program, sample?.pose, null,
-                        "Move interrupted: timing or camera feedback lost", true, epoch = epoch))
+                        "运镜中断：时序或相机反馈丢失", true, epoch = epoch))
                     return@schedule
                 }
                 val engine = GimbalMoveEngine()
@@ -260,7 +260,7 @@ class NativeGimbalProgramRunner internal constructor(
             if (run != null) active = null
             val live = feedback()?.pose
             interrupted.publish(Progress(interrupted.token, interrupted.program, live,
-                live?.let { run?.engine?.readout(it) }, "Move interrupted: camera connection changed", true, epoch = callbackEpoch.get()))
+                live?.let { run?.engine?.readout(it) }, "运镜中断：相机连接已变化", true, epoch = callbackEpoch.get()))
         }
     }
 
@@ -289,7 +289,7 @@ class NativeGimbalProgramRunner internal constructor(
                 stop()
                 run?.let(::stopOwnedZoom)
                 saved.publish(Progress(token, saved.program, sample?.pose, null,
-                    "Move interrupted: camera feedback lost", true, epoch = epoch))
+                    "运镜中断：相机反馈丢失", true, epoch = epoch))
                 releaseRequest(token)
                 active = null
                 return@schedule
@@ -321,7 +321,7 @@ class NativeGimbalProgramRunner internal constructor(
             if (pose == null || (run.program.changesZoom && (!run.zoomStability.ready(now()) || !zoomResumeReady(now()))) ||
                 current?.nativePitch != run.nativePitch || !run.engine.resume(pose)) {
                 run.publish(Progress(token, run.program, current?.pose, current?.pose?.let { run.engine.readout(it) },
-                    null, false, paused = true, note = "Hold the camera still before resuming", epoch = epoch,
+                    null, false, paused = true, note = "恢复前请先稳住相机", epoch = epoch,
                     verificationInterruptedByPause = run.engine.verificationInterruptedByPause))
                 return@schedule
             }
@@ -365,7 +365,7 @@ class NativeGimbalProgramRunner internal constructor(
             val current = now()
             val sample = feedback()
             if (sample == null) {
-                fail(run, null, "Move interrupted: camera feedback lost")
+                fail(run, null, "运镜中断：相机反馈丢失")
                 return@schedule
             }
             zoomFailure(run.program)?.let { fail(run, sample.pose, it); return@schedule }
@@ -377,7 +377,7 @@ class NativeGimbalProgramRunner internal constructor(
             val out = run.engine.tick(current - run.lastTick, sample.pose, current - sample.receivedAt)
             run.lastTick = current
             if (out == null) {
-                fail(run, sample.pose, "Move interrupted: timing or camera feedback lost")
+                fail(run, sample.pose, "运镜中断：时序或相机反馈丢失")
                 return@schedule
             }
             if (generation.get() != run.token || callbackEpoch.get() != epoch) return@schedule
@@ -432,7 +432,7 @@ class NativeGimbalProgramRunner internal constructor(
         if (run.lastZoomLens == lens) return true
         if (generation.get() != run.token || callbackEpoch.get() != epoch) return false
         if (!sendZoom(lens, run.program)) {
-            fail(run, feedback()?.pose, zoomFailure(run.program) ?: "Move interrupted: zoom command failed")
+            fail(run, feedback()?.pose, zoomFailure(run.program) ?: "运镜中断：变焦指令失败")
             return false
         }
         run.lastZoomLens = lens
@@ -453,7 +453,7 @@ class NativeGimbalProgramRunner internal constructor(
                 val verified = sample != null && sample.zoomReceivedAt?.let { it > sentAt } == true &&
                     abs(sample.pose.zoom - expected) <= 2.0 / 217.0 + 1e-9
                 if (!verified) {
-                    fail(run, sample?.pose, "Move interrupted: camera did not reach the starting zoom")
+                    fail(run, sample?.pose, "运镜中断：相机没有到达起始变焦位置")
                     return false
                 }
             }
@@ -493,7 +493,7 @@ class NativeGimbalProgramRunner internal constructor(
         }
         if (generation.get() != run.token || callbackEpoch.get() != epoch) return false
         if (!sendNativeZoom(command, run.program)) {
-            fail(run, feedback()?.pose, zoomFailure(run.program) ?: "Move interrupted: zoom command failed")
+            fail(run, feedback()?.pose, zoomFailure(run.program) ?: "运镜中断：变焦指令失败")
             return false
         }
         run.lastNativeZoom = command
