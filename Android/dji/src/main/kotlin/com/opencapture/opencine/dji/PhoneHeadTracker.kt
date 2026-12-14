@@ -25,6 +25,12 @@ private const val REFUSE_NOTE_AT: Int = 50
 private const val RECLAIM_TOKEN_AT: Int = 250
 
 /**
+ * Consecutive refused targets before the camera is assumed to be steering the gimbal itself
+ * (ActiveTrack, AF-C subject lock) and head tracking steps aside instead of fighting it.
+ */
+private const val REFUSE_YIELD_AT: Int = 150
+
+/**
  * The phone's own IMU as a head-tracking source, standing in for CMHeadphoneMotionManager.
  *
  * `TYPE_GAME_ROTATION_VECTOR` is preferred over `TYPE_ROTATION_VECTOR`: both are fused by the
@@ -94,6 +100,9 @@ public class PhoneHeadTracker(
     /** Driving was interrupted and the operator has been told; cleared by the next good target. */
     private var degraded: Boolean = false
 
+    /** Someone else moved the gimbal while driving was paused; re-take the reference on resume. */
+    private var needsReanchor: Boolean = false
+
     public val isAvailable: Boolean get() = poseSensor != null && sensors != null
 
     /** True while a captured forward is driving the gimbal, so a reconnect can keep it. */
@@ -149,6 +158,7 @@ public class PhoneHeadTracker(
         refused = 0
         pauseNoted = false
         degraded = false
+        needsReanchor = false
         token?.let { sink.endNativeHeadTrack(it) }
         token = null
         track.reset()
@@ -201,6 +211,7 @@ public class PhoneHeadTracker(
         refused = 0
         pauseNoted = false
         degraded = false
+        needsReanchor = false
         armed = true
         sink.note(noted)
     }
@@ -208,8 +219,10 @@ public class PhoneHeadTracker(
     private fun apply() {
         val host = sink
         if (!host.headTrackCanDrive()) {
-            // A pause, not an end. A stick touch, a programmed move or a phase change while the
-            // feed rejoins must not throw away the captured forward: the next sample resumes.
+            // A pause, not an end. A stick touch, a programmed move, the camera steering the
+            // gimbal itself or a phase change while the feed rejoins must not throw away the
+            // captured forward: the next sample resumes.
+            needsReanchor = true
             degraded = true
             if (!pauseNoted) {
                 pauseNoted = true
@@ -228,13 +241,16 @@ public class PhoneHeadTracker(
             host.note(stop.note)
             return
         }
-        if (host.liveGimbalPose() == null) {
+        val live = host.liveGimbalPose()
+        if (live == null) {
             // The camera's own attitude report is missing (a datalink rebuild clears it). The
             // lock survives: a rebuild is a gap of a second or two, not the end of the run.
             degraded = true
+            needsReanchor = true
             noteOnce("云台反馈中断，正在等待")
             return
         }
+        if (needsReanchor && reanchor(live)) needsReanchor = false
         val look = HeadTrack.look(quat, origin, mounting)
         val target = track.target(look.first, look.second) ?: return
         val current = token ?: host.beginNativeHeadTrack()?.also { token = it } ?: return
@@ -248,13 +264,34 @@ public class PhoneHeadTracker(
         }
         degraded = true
         refused += 1
-        if (refused == REFUSE_NOTE_AT) host.note("云台没有响应头部追踪，正在重试")
+        if (refused == REFUSE_NOTE_AT) {
+            // Something else moved the gimbal (ActiveTrack following a face, a subject lock, a
+            // stick nudge): re-take the reference from where it actually is instead of asking
+            // for a point the firmware now calls unreachable.
+            host.note("云台没有响应头部追踪，正在重新对齐")
+            if (reanchor(live)) return
+        }
+        if (refused == REFUSE_YIELD_AT) host.note("相机正在自行控制云台，头部追踪暂让位")
         if (refused >= RECLAIM_TOKEN_AT) {
             // The run this token belonged to is gone (the session ended it, or the driver retired
             // the socket). Take a fresh token instead of pushing at a dead one forever.
             refused = 0
             token = host.beginNativeHeadTrack()?.also { token = it }
         }
+    }
+
+    /**
+     * Re-take the gimbal reference from [live]: the current head pose becomes forward and the
+     * target becomes the pose the gimbal already holds, so nothing jumps — the head simply keeps
+     * steering from wherever the camera left the gimbal.
+     */
+    private fun reanchor(live: GimbalWaypoint): Boolean {
+        // Clamped: firmware can report a pose a fraction outside the declared reach (a gimbal
+        // parked against a stop), and that must not make the reference impossible to take.
+        if (!track.centerForced(live.clamped())) return false
+        origin = quat
+        refused = 0
+        return true
     }
 
     private fun now(): Double = android.os.SystemClock.elapsedRealtimeNanos() / 1_000_000_000.0

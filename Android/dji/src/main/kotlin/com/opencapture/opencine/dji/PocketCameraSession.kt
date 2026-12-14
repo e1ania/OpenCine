@@ -432,8 +432,13 @@ class PocketCameraSession(
     private var headTrackGeneration: Long = 0
 
     private val headTrackSink: PhoneHeadTracker.Sink = object : PhoneHeadTracker.Sink {
+        /**
+         * While the camera is following a subject or a face it steers the gimbal itself, so head
+         * tracking steps aside instead of fighting it. The lock survives and re-takes the
+         * reference when the tracking box clears.
+         */
         override fun headTrackCanDrive(): Boolean = datalink != null && phase == ConnectionPhase.LIVE &&
-            !gimbalStickHeld && !moveDriving && !_gimbalMoveRunning.value
+            !gimbalStickHeld && !moveDriving && !_gimbalMoveRunning.value && !isTrackingActive
 
         /** A pose older than the declared feedback age is not a pose: the gimbal may have moved. */
         override fun liveGimbalPose(): GimbalWaypoint? {

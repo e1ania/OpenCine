@@ -177,7 +177,11 @@ public class HeadTrackNative(private val bounds: MotionBounds) {
 
         val yaw = (origin.yawDeg + lookRight).coerceIn(bounds.pan.start, bounds.pan.endInclusive)
         val pitch = (origin.pitchDeg + lookUp).coerceIn(bounds.tilt.start, bounds.tilt.endInclusive)
-        val point = GimbalWaypoint(yaw, pitch, origin.zoom, native - (pitch - origin.pitchDeg))
+        // Wrap the native pitch the way the program runner rebases one (`planFromLive`): the
+        // firmware reports it in ±180°, and a raw `native - delta` walks straight out of that
+        // window on the up side, which made the target unreachable and stopped every tilt up
+        // while tilt down kept working.
+        val point = GimbalWaypoint(yaw, pitch, origin.zoom, HeadTrack.wrapDeg(native - (pitch - origin.pitchDeg)))
         lastTarget = point
         return point
     }
